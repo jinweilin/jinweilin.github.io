@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>爆紅工具先別急著裝：AI 三步檢查法，加第四步安全試用｜金霸觀察</title>
+  <meta name="description" content="GitHub 爆紅工具裝之前，先丟給 AI 查三步：檔案結構、安裝過程、安全揭露與公開審查，再加第四步安全試用。附可直接複製的檢查提問全文，與 last30days 的查證筆記摘要。">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#18342f">
+  <link rel="canonical" href="https://jinweilin.github.io/tech/ai-tool-check-three-steps-safe-trial/">
+  <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="爆紅工具先別急著裝：AI 三步檢查法，加第四步安全試用">
+  <meta property="og:description" content="GitHub 爆紅工具裝之前，先丟給 AI 查三步：檔案結構、安裝過程、安全揭露與公開審查，再加第四步安全試用。附可直接複製的檢查提問全文，與 last30days 的查證筆記摘要。">
+  <meta property="og:url" content="https://jinweilin.github.io/tech/ai-tool-check-three-steps-safe-trial/">
+  <meta property="og:image" content="https://jinweilin.github.io/assets/img/cover-default.jpg">
+  <meta property="og:image:width" content="520">
+  <meta property="og:image:height" content="390">
+  <meta name="twitter:image" content="https://jinweilin.github.io/assets/img/cover-default.jpg">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="爆紅工具先別急著裝：AI 三步檢查法，加第四步安全試用">
+  <meta name="twitter:description" content="GitHub 爆紅工具裝之前，先丟給 AI 查三步：檔案結構、安裝過程、安全揭露與公開審查，再加第四步安全試用。附可直接複製的檢查提問全文，與 last30days 的查證筆記摘要。">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0EY36MHX33"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0EY36MHX33');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"爆紅工具先別急著裝：AI 三步檢查法，加第四步安全試用","description":"GitHub 爆紅工具裝之前，先丟給 AI 查三步：檔案結構、安裝過程、安全揭露與公開審查，再加第四步安全試用。附可直接複製的檢查提問全文，與 last30days 的查證筆記摘要。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"金霸"},"publisher":{"@type":"Organization","name":"金霸觀察"},"inLanguage":"zh-Hant","mainEntityOfPage":"https://jinweilin.github.io/tech/ai-tool-check-three-steps-safe-trial/"}</script>
+  <link href="../../assets/css/clean-blog.css" rel="stylesheet"><link href="../../assets/css/jinba.css" rel="stylesheet">
+  <style>
+    header.masthead.gate-hero{margin-bottom:4rem;background-image:radial-gradient(circle at 78% 28%,rgba(226,181,92,.27) 0 88px,transparent 89px),linear-gradient(132deg,#0c201c,#1d453b 56%,#6b7768)}
+    header.masthead.gate-hero .post-heading{padding:10rem 0 7rem}header.masthead.gate-hero h1{max-width:1000px;font-size:clamp(2.55rem,6.4vw,5rem);line-height:1.06;letter-spacing:-.05em}header.masthead.gate-hero .subheading{max-width:850px;margin-top:1.5rem;color:rgba(255,255,255,.87);font-size:clamp(1.04rem,2.25vw,1.36rem);line-height:1.72}
+    .article-body{color:#26302c;font-size:1.08rem;line-height:1.95}.article-body h2{margin:4rem 0 1.4rem;font-size:clamp(1.9rem,4vw,2.7rem)}.article-body a{color:#1c6654;text-underline-offset:3px}.lead{color:#45514c;font-size:1.25rem;line-height:1.85}
+    .thesis{margin:2.5rem 0;padding:2rem;border-radius:1rem;color:#fff;background:#173a33;font:700 clamp(1.3rem,3vw,1.84rem)/1.65 Georgia,"Noto Serif TC",serif}
+    .callout{margin:2.5rem 0;padding:1.6rem 1.8rem;border-left:4px solid #b17c2d;background:#f3ecdf}.callout p{margin:0 0 .8rem}.callout p:last-child{margin-bottom:0}
+    .article-body pre{margin:2rem 0;padding:1.5rem;border-radius:.85rem;background:#173a33;color:#f2efe6;font-size:.92rem;line-height:1.85;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+    .article-body ul{margin-bottom:1.2rem}.article-body li{margin-bottom:.55rem}
+    .sources{margin-top:1rem;padding-top:0}.sources li{margin-bottom:.85rem}
+    @media(max-width:767px){header.masthead.gate-hero .post-heading{padding:8rem 0 5rem}.article-body{font-size:1.02rem}.thesis{padding:1.5rem}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light" id="mainNav" aria-label="主要導覽"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="../../">金霸觀察</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="展開導覽">選單</button><div class="collapse navbar-collapse" id="navbarResponsive"><ul class="navbar-nav ms-auto py-4 py-lg-0"><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#topics">主題分類</a></li><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#latest">最新文章</a></li><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../portfolio.html">創作作品</a></li></ul></div></div></nav>
+<header class="masthead gate-hero"><div class="container position-relative px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-md-11 col-lg-10 col-xl-9"><div class="post-heading"><div class="kicker">Technology · AI 工具安全</div><h1>爆紅工具先別急著裝：AI 三步檢查法，加第四步安全試用</h1><span class="subheading">GitHub 爆紅工具裝之前，先丟給 AI 查三步：檔案結構、安裝過程、安全揭露與公開審查，再加第四步安全試用。附可直接複製的檢查提問全文，與 last30days 的查證筆記摘要。</span><span class="meta">金霸研究編輯部 · 2026 年 12 月 2 日 · 約 7 分鐘閱讀</span></div></div></div></div></header>
+<main class="container px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><article class="col-md-10 col-lg-9 col-xl-8 article-body">
+  <div class="thesis">檢查是習慣，不是定罪。先查，再決定。</div>
+  <h2>開場：爆紅工具，裝之前先查的習慣</h2>
+  <p class="lead">每次看到 GitHub 上有工具爆紅——星數衝得很快、大家都在轉——第一個反應很容易是「先裝再說」。我是旅遊業打工仔，平常工作之餘喜歡試新工具，但試久了慢慢養成一個習慣：越多人喊著要裝的工具，越值得在按下安裝之前先停一下，看清楚它到底是什麼、會做什麼。</p>
+  <p>這篇筆記整理的就是這個習慣的具體做法：一套「AI 三步檢查法」，再加查完之後的第四步「安全試用」。方法本身不綁任何單一工具，任何你在 GitHub 上看到的開源專案都適用。文末附上可以直接複製的檢查提問全文，貼上你想查的 repo 網址就能用。</p>
+  <p>這次的示範案例是 mvanhorn/last30days-skill：今年 1 月建立，約 7.8 萬星（2026-11-30 GitHub API 實查 77,863）。它在這裡只是教材，用來示範三步怎麼查；主角是檢查方法本身，不是對這個工具下任何判決。</p>
+  <h2>第一步：查檔案結構</h2>
+  <p>先搞清楚：它是一份文件，還是一套會跑程式的引擎？</p>
+  <ul><li>這個 repo 總共有幾個檔案？主要程式語言是什麼、各有幾個檔案？</li><li>它主要是一份文字說明文件，還是包含會實際執行的程式碼？</li><li>它的 release（發行版）裡有沒有預先編譯好的程式檔？</li></ul>
+  <p>很多工具看起來輕巧，是因為入口只是一份說明文件；但文件底下連著多少程式碼，要打開檔案清單才知道。檔案結構是第一層事實，先把規模看清楚，後面兩步才有判斷的基礎。</p>
+  <h2>第二步：查安裝過程</h2>
+  <p>再看清楚：安裝或第一次設定時，它會做哪些事？</p>
+  <ul><li>它會不會自動安裝其他工具或套件？會裝哪些、用什麼方式裝？</li><li>它會連去哪些外部網站或服務？</li><li>它會不會讀取我電腦上的檔案、瀏覽器資料，或要求我提供 API 金鑰？</li><li>它宣稱的來源與功能中，哪些零設定就能用？哪些要自備金鑰、登入或首次設定才解鎖？</li></ul>
+  <p>先說清楚：會自動安裝、會執行程式碼，本身都是中性事實，不是罪狀。我們平常用的 pip、npm、Homebrew，天天都在自動安裝東西。重點不是「它有沒有做這些事」，而是「做之前我知不知道」。先看清楚，再決定要不要讓它進到自己的環境。</p>
+  <h2>第三步：查安全揭露與公開審查</h2>
+  <p>最後查它面對安全的態度，以及外面的人怎麼看它：</p>
+  <ul><li>這個 repo 有沒有 SECURITY.md 或公開的安全問題回報管道？</li><li>有沒有跟它有關的已知 CVE 或安全公告（例如 GitHub Security Advisories），或公開的安全事件報導？</li><li>網路上有沒有第三方對它做過安全掃描或審查？如果有好幾份，結論一致嗎？</li></ul>
+  <p>這一步最容易踩的坑，是只看一份審查就下結論。不同掃描器、不同審查者的覆蓋範圍和判斷標準都不同，結論不一致是常態。正確的做法是把不同結論並列來看，知道每一份的覆蓋範圍到哪裡，再自己判斷，而不是挑一份最順眼的當答案。</p>
+  <h2>第四步：安全試用</h2>
+  <p>三步查完，如果還是想試，就進第四步：安全試用。</p>
+  <ul><li>先在沙箱或隔離環境裡跑，不要直接裝在日常使用的環境。</li><li>試用時只用測試帳號與假資料，先不要用主力帳號。</li><li>真帳號、真金鑰、真檔案，先不上場。</li><li>先觀察它的實際行為（會連去哪裡、會讀寫哪些檔案）是否符合前面查到的說明；行為符合預期之後，再由自己決定要不要正式使用。</li></ul>
+  <p>這一步是通用試用習慣，對任何工具都一樣。查是查公開資料，試是看實際行為，兩邊對得起來，心裡才有底。</p>
+  <h2>可複製的檢查提問（prompt 全文）</h2>
+  <p>把下面整段複製，貼給你慣用的 AI 助手，只改第一行的網址就能用：</p>
+  <pre>我想請你幫我檢查一個 GitHub 上的開源工具，在我安裝之前先看清楚。
+
+工具網址（請把這行換成你要查的 repo 網址）：
+https://github.com/________/________
+
+請你依照下面三步逐項查證，每一項都要附上你查到的來源連結，查不到就老實說查不到，不要猜：
+
+第一步｜查檔案結構
+- 這個 repo 總共有幾個檔案？主要程式語言是什麼、各有幾個檔案？
+- 它主要是一份文字說明文件，還是包含會實際執行的程式碼？
+- 它的 release（發行版）裡有沒有預先編譯好的程式檔？
+
+第二步｜查安裝過程會做什麼
+- 依照它的 README 和安裝說明，安裝或第一次設定時會做哪些事？
+- 它會不會自動安裝其他工具或套件？會裝哪些、用什麼方式裝？
+- 它會連去哪些外部網站或服務？會不會讀取我電腦上的檔案、瀏覽器資料或要求我提供 API 金鑰？
+- 它宣稱的來源／功能中，哪些零設定就能用？哪些要自備金鑰、登入或首次設定才解鎖？
+
+第三步｜查安全揭露與公開審查
+- 這個 repo 有沒有 SECURITY.md 或公開的安全問題回報管道？
+- 有沒有跟它有關的已知 CVE／安全公告（例如 GitHub Security Advisories）或公開的安全事件報導？
+- 網路上有沒有第三方對它做過安全掃描或審查？如果有好幾份，它們的結論一致嗎？請把不同結論並列給我，不要只挑一份。
+
+最後請幫我把查到的結果分成三類彙總，不要替我下「安全」或「危險」的結論：
+1. 已證實（有明確來源支持的事實）
+2. 未證實（有人這樣說，但證據不足或來源互相矛盾）
+3. 查不到（公開資料裡找不到）
+
+彙總完之後，再用白話列出：如果我要安裝它，安裝前還有哪些事是我應該先知道的。
+
+最後，請在整份回覆的最後（在上述三類彙總與安裝前須知清單都列完之後）固定加上一段「安全試用提醒」，內容包含：
+- 如果我看完彙總還是想試用，請提醒我先在沙箱或隔離環境裡跑，不要直接裝在日常使用的環境。
+- 試用時只用測試帳號與測試資料，先不要用主力帳號、真實 API 金鑰與重要檔案。
+- 先觀察它的實際行為（會連去哪裡、會讀寫哪些檔案）是否符合前面查到的說明，行為符合預期之後，再由我自己決定要不要正式使用。</pre>
+  <p>這份提問的設計有兩個刻意之處：一是要求 AI 每一項都附來源、查不到就老實說查不到；二是明文要求它只彙總事實、不准替你下「安全」或「危險」的結論，最後還會自動附上安全試用提醒。方法交給你，判斷留給你自己。</p>
+  <h2>示範案例查證筆記摘要：last30days-skill</h2>
+  <p>用上面三步查 mvanhorn/last30days-skill，查到的重點如下（查證日期 2026-11-30，只列已證實口徑）：</p>
+  <ul><li><strong>檔案結構</strong>：repo 共 882 個檔案，其中 Python 檔案 601 個；它不是一份純文字說明文件，底下是會實際執行的程式引擎，release 裡也包含預編譯二進位。</li><li><strong>安裝過程</strong>：依其 SECURITY.md，首次設定時，macOS 缺 yt-dlp 會自動補裝（用 Homebrew），另有多支外部 CLI 以 npx 方式安裝。這些是文件自己寫明的行為，屬於「裝之前要先知道」的事項。</li><li><strong>功能邊界</strong>：零設定就能用的來源只有四個——Reddit、Hacker News、Polymarket、GitHub；其他來源需要首次設定、自備金鑰或登入才解鎖。宣稱能查的範圍，和開箱能用的範圍，中間有落差，這正是第二步要查的原因。</li><li><strong>安全揭露與審查</strong>：repo 有 SECURITY.md 與公開的安全問題回報管道。第三方審查的結論則並不一致：一家給 Critical 評級、列出多項疑慮；另一家靜態掃描給 0/100 低風險，但同時註明覆蓋不完整（部分程式碼未被檢查）。兩份並列呈現，不挑一份當定論。</li></ul>
+  <h2>公正聲明</h2><div class="callout">
+  <p>關於示範案例：目前沒有證據顯示它有害，也未見被證實的惡意或外洩事件。這篇筆記不對它下「安全」或「危險」的判決，上面列的都是可查證的中性事實——檔案有多少、安裝會做什麼、審查結論為何不一致——讓讀者自己判斷。</p>
+  <p>檢查是習慣，不是定罪。這套方法對任何工具一視同仁：先查，再決定。</p>
+  </div>
+  <h2>連結與資料來源</h2><ul class="sources"><li>示範案例 repo：<a href="https://github.com/mvanhorn/last30days-skill">https://github.com/mvanhorn/last30days-skill</a></li><li>資料來源說明：本頁數字與事實來自 2026-11-30 的查證，包含 GitHub API 實查（星數、建立時間、檔案樹、release 資訊）、repo 公開文件（README、SKILL.md、SECURITY.md、LICENSE），以及公開的第三方安全審查與掃描頁面；審查結論不一致之處已並列呈現。星數會隨時間變動，引用時請以查證日期為準。</li></ul>
+</article></div></main>
+<footer class="border-top mt-5"><div class="container px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-md-10 col-lg-8 col-xl-7 text-center"><div class="small text-muted fst-italic">© 2026 金霸觀察</div><div class="site-footer-note mt-2"><a href="../../">返回首頁</a> · 技術分享</div></div></div></div></footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
