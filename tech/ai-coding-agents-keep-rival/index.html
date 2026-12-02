@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>同一個題目，三個 AI 寫 App：一個快、一個穩、一個細｜金霸觀察</title>
+  <meta name="description" content="XDA 用同一份 prompt、零追問、零人工介入，讓 Claude Code、Codex、Google Antigravity 各做一個 Google Keep 對手 App，裝上 Pixel 8 實測。三家功能都做完，差距全在細節：快、穩、細三種風格怎麼挑，加上 AI 生成 App 上架前要過的三個資安檢查。">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#18342f">
+  <link rel="canonical" href="https://jinweilin.github.io/tech/ai-coding-agents-keep-rival/">
+  <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="同一個題目，三個 AI 寫 App：一個快、一個穩、一個細">
+  <meta property="og:description" content="同一個題目，三個 AI 各寫一個筆記 App：一個快、一個穩、一個細。差距不在做不做得出來，而在做得像不像人要用的產品。附三家對照表與資安檢查清單。">
+  <meta property="og:url" content="https://jinweilin.github.io/tech/ai-coding-agents-keep-rival/">
+  <meta property="og:image" content="https://jinweilin.github.io/tech/ai-coding-agents-keep-rival/cover.jpg">
+  <meta property="og:image:width" content="2736">
+  <meta property="og:image:height" content="912">
+  <meta name="twitter:image" content="https://jinweilin.github.io/tech/ai-coding-agents-keep-rival/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="同一個題目，三個 AI 寫 App：一個快、一個穩、一個細">
+  <meta name="twitter:description" content="同一個題目，三個 AI 各寫一個筆記 App：一個快、一個穩、一個細。差距不在做不做得出來，而在做得像不像人要用的產品。附三家對照表與資安檢查清單。">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0EY36MHX33"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0EY36MHX33');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"同一個題目，三個 AI 寫 App：一個快、一個穩、一個細","description":"同一個題目，三個 AI 各寫一個筆記 App：一個快、一個穩、一個細。差距不在做不做得出來，而在做得像不像人要用的產品。附三家對照表與資安檢查清單。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"金霸"},"publisher":{"@type":"Organization","name":"金霸觀察"},"inLanguage":"zh-Hant","mainEntityOfPage":"https://jinweilin.github.io/tech/ai-coding-agents-keep-rival/"}</script>
+  <link href="../../assets/css/clean-blog.css" rel="stylesheet"><link href="../../assets/css/jinba.css" rel="stylesheet">
+  <style>
+    header.masthead.gate-hero{margin-bottom:4rem;background-image:radial-gradient(circle at 78% 28%,rgba(226,181,92,.27) 0 88px,transparent 89px),linear-gradient(132deg,#0c201c,#1d453b 56%,#6b7768)}
+    header.masthead.gate-hero .post-heading{padding:10rem 0 7rem}header.masthead.gate-hero h1{max-width:1000px;font-size:clamp(2.55rem,6.4vw,5rem);line-height:1.06;letter-spacing:-.05em}header.masthead.gate-hero .subheading{max-width:850px;margin-top:1.5rem;color:rgba(255,255,255,.87);font-size:clamp(1.04rem,2.25vw,1.36rem);line-height:1.72}
+    .article-body{color:#26302c;font-size:1.08rem;line-height:1.95}.article-body h2{margin:4rem 0 1.4rem;font-size:clamp(1.9rem,4vw,2.7rem)}.article-body h3{margin-top:2.2rem;font-size:1.34rem}.article-body a{color:#1c6654;text-underline-offset:3px}.article-body code{padding:.08em .35em;border-radius:.3rem;background:#eef0ea;color:#7a2d24;font-size:.92em}.lead{color:#45514c;font-size:1.25rem;line-height:1.85}.article-cover{margin:0 0 2.5rem}.article-cover img{display:block;width:100%;height:auto;border-radius:1rem;box-shadow:0 20px 55px rgba(20,52,44,.18)}.article-cover figcaption{margin-top:.65rem;color:#68716d;font-size:.82rem}
+    .article-figure{margin:2.5rem 0}.article-figure img{display:block;width:100%;height:auto;border-radius:.8rem;box-shadow:0 12px 35px rgba(20,52,44,.14)}.article-figure figcaption{margin-top:.65rem;color:#68716d;font-size:.85rem;line-height:1.7}
+    .thesis{margin:2.5rem 0;padding:2rem;border-radius:1rem;color:#fff;background:#173a33;font:700 clamp(1.3rem,3vw,1.84rem)/1.65 Georgia,"Noto Serif TC",serif}.step{margin:1.3rem 0;padding:1.6rem;border:1px solid #dad6cb;border-radius:.9rem;background:rgba(255,255,255,.55)}.step h3{margin:.05rem 0 .75rem}
+    .hard-gate{margin:2.5rem 0;padding:1.7rem 1.8rem;border-left:5px solid #9c3c32;background:#f6e8e4}.hard-gate strong{color:#792b25}.callout{margin:2.5rem 0;padding:1.6rem 1.8rem;border-left:4px solid #b17c2d;background:#f3ecdf}.callout blockquote{margin:0}.callout blockquote p{margin:0 0 .8rem}.callout blockquote p:last-child{margin-bottom:0}
+    .grade{display:inline-block;margin-left:.55rem;padding:.18rem .65rem;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.05em;vertical-align:middle}.grade-real{color:#fff;background:#9c3c32}.grade-poc{color:#fff;background:#b17c2d}.grade-unknown{color:#fff;background:#5c6660}.data-note{padding:1.5rem;border-radius:.85rem;background:#eef3f1}.data-note ul{margin-bottom:0}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem 1rem;padding:0;list-style:none;counter-reset:check}.checklist li{padding:.95rem 1rem;border-left:3px solid #4d8c79;background:rgba(255,255,255,.55)}.sources{margin-top:4rem;padding-top:2rem;border-top:1px solid #dcd8cc}.sources li{margin-bottom:.85rem}
+    .tier-list{padding-left:1.4rem}.tier-list li{margin-bottom:.9rem}
+    .article-body table{width:100%;border-collapse:collapse;margin:2rem 0;font-size:.98rem;line-height:1.7}.article-body th,.article-body td{border:1px solid #dad6cb;padding:.7rem .8rem;text-align:left;vertical-align:top}.article-body th{background:#eef3f1}
+    @media(max-width:767px){header.masthead.gate-hero .post-heading{padding:8rem 0 5rem}.checklist{grid-template-columns:1fr}.article-body{font-size:1.02rem}.thesis{padding:1.5rem}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light" id="mainNav" aria-label="主要導覽"><div class="container px-4 px-lg-5"><a class="navbar-brand" href="../../">金霸觀察</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="展開導覽">選單</button><div class="collapse navbar-collapse" id="navbarResponsive"><ul class="navbar-nav ms-auto py-4 py-lg-0"><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#topics">主題分類</a></li><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#latest">最新文章</a></li><li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../portfolio.html">創作作品</a></li></ul></div></div></nav>
+<header class="masthead gate-hero"><div class="container position-relative px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-md-11 col-lg-10 col-xl-9"><div class="post-heading"><div class="kicker">Technology · AI 實測</div><h1>同一個題目，三個 AI 寫 App：一個快、一個穩、一個細</h1><span class="subheading">同一份 prompt、零追問、零人工介入，三個 AI 各做一個筆記 App。功能全都做完了，差距全在細節——這篇拆三種做事風格，也補上原文沒寫的資安檢查。</span><span class="meta">金霸研究編輯部 · 2026 年 12 月 2 日 · 約 7 分鐘閱讀</span></div></div></div></div></header>
+<main class="container px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><article class="col-md-10 col-lg-9 col-xl-8 article-body">
+  <figure class="article-cover"><img src="cover.jpg" alt="封面：三個機器人各抱一支手機，左邊的衝刺趕工、中間的穩穩走、右邊的拿放大鏡慢慢磨細節" width="2736" height="912" loading="eager"><figcaption>同一個題目，三個 AI 寫 App：一個快、一個穩、一個細。</figcaption></figure>
+  <div class="thesis">AI 做不做得出來早就不是問題，做得像不像人要用的產品，才是現在的分水嶺。</div>
+  <p class="lead">國外媒體 XDA 做了一個很乾淨的實驗：同一份 prompt、零追問、零人工介入，讓 Claude Code、Codex、Google Antigravity 各自從零做一個 Google Keep 的對手 App，做好裝上 Pixel 8 實機評測。結果三家的功能都做完了，差距全部出在細節：一個交得快但糙，一個穩穩當當但少了點判斷，一個最慢，卻細到作者認為只有它接近可以上架的水準。這篇把三家的表現、我的判讀，還有一段原作者沒寫的資安檢查，一次整理給你。</p>
+
+  <h2>規則為什麼公平</h2>
+  <p>這場實驗好看的地方在規則。同一個題目，不准追問需求、不准中途人工修，考的不是「會不會寫程式」——那三家早就都會了——考的是沒有人盯著的時候，它們自己做決定的品味：按鈕放哪裡、動畫怎麼接、功能多了怎麼收。評測面向包括 UI、UX、功能完整度、操作流暢度和整體完成度。</p>
+  <p>先交代版本：XDA 這次實測使用的是 Claude Code 搭配 Opus 5.5、Codex 搭配 GPT-6.2 Astra、Antigravity 搭配 Gemini 4 Hydrogen，三個都是 2026 年下半年發布的現行模型。先提醒一句：下面所有耗時和額度數字，都是作者一個人的一次實測，不是官方數據，也不是多次平均，看的時候請把它當風格參考，不要當成速度排名。</p>
+
+  <h2>快的那個：Antigravity</h2>
+  <p>作者實測，Antigravity 約 30 分鐘就把整個專案連同可安裝的 APK 做完，是三家最快，token 消耗也最省。規格表上的功能一項不缺，第一眼看過去，是個像樣的 Material You 設計 App。</p>
+  <p>但一滑就露餡。動畫轉場不流暢，捲動筆記列表時明顯卡頓，在 Pixel 8 上體感卻像在用 60Hz 的手機。搜尋筆記時，畫面底部塞了一排小小的篩選按鈕，介面一下子擠了起來；筆記編輯器的格式工具列，也像是事後才補上去的。作者的判讀很直接：它急著把每一項功能打勾，卻沒想過這些功能每天一起用的時候順不順手。這種風格不是不能用，它適合的場景是趕原型、先求有：你要先看到一個能動的東西，拿去討論方向，它最快交出來。</p>
+
+  <h2>穩的那個：Codex</h2>
+  <p>作者實測，Codex 約 40 分鐘完成，代價不小，中間耗盡了作者的 5 小時使用額度兩次。成品明顯比 Antigravity 精緻：低調的綠色主題耐看，動畫終於流暢，不管是切換區塊、打開筆記還是捲動列表，反應都跟得上；設定頁的整理也更乾淨。</p>
+  <p>它可惜的地方有兩個。一是作者評價它整體扎實，卻還少了那種讓人眼睛一亮的設計判斷。二是一個很實際的繞路：按新增筆記的按鈕，不會直接開始寫，而是先從底部再跳出一層選單。對一個主打「立刻記下想法」的筆記 App 來說，這多出來的一下，就是每天都在付的小稅。它適合的場景是日常主力：要順手、要穩定，不追求驚喜的人，用它最省心。</p>
+
+  <h2>細的那個：Claude Code</h2>
+  <p>作者實測，Claude Code 最慢，約 1 小時完成，用掉約 60% 的 5 小時額度。多花的時間換到的是「一致性」：從圖示、字體、元素間距到顏色選擇，整套介面是同一個腦袋想出來的感覺，動畫也順。</p>
+  <p>細節藏在小地方。它設計的 New 按鈕點下去會優雅地縮小，再展開上方的其他選項；它是三家唯一在提醒分頁裡放了專屬「新增提醒」按鈕的，還配了設計過的後續選單；分類收藏的整理工具完整，連主畫面小工具都做得像 App 的自然延伸，不像趕工的附屬品。作者認為，三個成品裡只有它不像 AI 做的原型，補上最後測試和上架程序，他可以想像自己真的把它發佈到 Play Store。這是作者的評價，不是定論，但從他列出的細節來看，這個評價有具體的依據。它適合的場景是交付與上架：要給別人用、要代表你品質的成品，慢一點值得。</p>
+
+  <h2>三家對照表</h2>
+  <table>
+    <thead><tr><th>面向</th><th>Antigravity</th><th>Codex</th><th>Claude Code</th></tr></thead>
+    <tbody>
+      <tr><td>風格一詞</td><td>快</td><td>穩</td><td>細</td></tr>
+      <tr><td>本次耗時（作者實測）</td><td>約 30 分鐘</td><td>約 40 分鐘</td><td>約 1 小時</td></tr>
+      <tr><td>額度消耗（作者實測）</td><td>token 最省</td><td>5 小時額度耗盡兩次</td><td>5 小時額度約 60%</td></tr>
+      <tr><td>最強項</td><td>功能全到齊</td><td>動畫流暢、設定乾淨</td><td>細節一致、widget 完整</td></tr>
+      <tr><td>最可惜</td><td>動畫卡、介面擠</td><td>新增筆記多一層選單</td><td>慢</td></tr>
+      <tr><td>適合場景</td><td>趕原型先求有</td><td>日常主力</td><td>交付與上架成品</td></tr>
+    </tbody>
+  </table>
+
+  <h2>我的判讀：選 AI 工具，不要一把尺量三家</h2>
+  <p>這場實驗最值得帶走的，不是誰贏，是選工具的方法。</p>
+  <p>第一，不要只看速度和跑分。三家功能全都做完了，差距出在「有沒有替使用者想下一步」。一個工具交得快，如果成品每天用起來都卡一下，省下的那 30 分鐘，之後每天都在還。</p>
+  <p>第二，單次實測有它的天花板。每家只跑了一次，耗時和額度會受當下伺服器狀況和訂閱方案影響，這張對照表是風格參考，不是普遍排名。真要替自己或團隊選工具，正確做法是拿你自己的真實任務，讓入圍的工具各跑一次，再用你的標準評。</p>
+  <p>第三，先分清你要什麼，再挑工具。要原型，挑快的；要日常主力，挑穩的；要交付成品，挑細的。三種風格會長期並存，沒有哪一種會把其他淘汰，問題只有你的任務是哪一種。</p>
+
+  <h2>資安角度：沒人檢查過的 App，你敢裝嗎</h2>
+  <p>最後一段是 XDA 原文沒有的，也是我最想提醒的。這三個 App 都是零人工介入生出來的，完成度再高，在上架或導入辦公室之前，都要先過三個檢查，缺一不可。</p>
+  <p>一、權限盤點。一個筆記 App 合理會用到的權限就那幾樣：儲存空間、通知、從相簿選圖。如果它一開口就要通訊錄、定位或無障礙權限，先問為什麼，答不出來的不要裝。</p>
+  <p>二、離線資料怎麼存。筆記是高度私密的資料：離線儲存有沒有加密、自動備份會不會把明文內容躺進某個雲端資料夾，要實際去看設定和檔案，不要只看介紹頁寫「安全又私密」。</p>
+  <p>三、不必要的對外連線。一個主打離線的筆記 App，如果頻繁往外連線，先假設它在送資料，查清楚目的地再決定用不用。</p>
+  <p>說到底，原型完成度回答的是「能不能用」，資安檢查回答的才是「能不能信任」。辦公室導入任何 AI 生成的工具，這一關都不能因為「它做得很漂亮」就跳過。</p>
+
+  <h2>結尾</h2>
+  <p>同一個題目，三個 AI，三種做事風格。AI 做不做得出來早就不是問題了，你該問的是：它做得像不像一個人每天要用的產品，還有，你檢查過它了嗎。本系列下一篇實測，繼續在「金霸觀察」更新。</p>
+
+  <h2>參考來源</h2>
+  <ul class="sources">
+    <li>XDA 原文（2026-11-30）：<a href="https://www.xda-developers.com/asked-claude-code-codex-google-antigravity-build-google-keep-rival/">https://www.xda-developers.com/asked-claude-code-codex-google-antigravity-build-google-keep-rival/</a></li>
+    <li>Anthropic Claude Opus 5.5 發布報導（2026-09-22）：Channel News Asia、Thurrott、DeepLearning.AI</li>
+    <li>OpenAI 官方說明中心（Codex 模型選單含 GPT-6.2 Astra）：<a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex</a></li>
+    <li>Google Developers Blog（Gemini 4 Hydrogen）：<a href="https://developers.googleblog.com/gemini-hydrogen-for-robotics/">https://developers.googleblog.com/gemini-hydrogen-for-robotics/</a></li>
+  </ul>
+</article></div></main>
+<footer class="border-top mt-5"><div class="container px-4 px-lg-5"><div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-md-10 col-lg-8 col-xl-7 text-center"><div class="small text-muted fst-italic">© 2026 金霸觀察</div><div class="site-footer-note mt-2"><a href="../../">返回首頁</a> · 技術分享</div></div></div></div></footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
