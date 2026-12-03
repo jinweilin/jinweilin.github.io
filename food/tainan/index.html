@@ -4,80 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台南網友推薦美食名單｜金霸觀察</title>
+<meta name="theme-color" content="#15372e">
+<link rel="canonical" href="https://jinweilin.github.io/food/tainan/">
 <meta name="description" content="Threads 網友熱情推薦的台南美食名單：海報 47 間加上後續新推薦，逐間查證地址與營業時間。打開就看得到全部店家，可依行政區、類別逛，也能切換地圖模式，點了就開 Google 地圖。">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--blue:#002461;--gold:#CC982E;--bg:#FAFAF7;--card:#fff;--ink:#1c2430;--mut:#66707e;--line:#e7e2d6}
+:root{--forest:#15372e;--gold:#c79b45;--gold2:#CC982E;--paper:#f7f5ef;--ink:#18201d;--mut:#64706b;--line:#dcd8cc}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
-header{background:var(--blue);color:#fff;padding:28px 18px 22px}
-header .kicker{color:var(--gold);font-size:13px;letter-spacing:.18em;font-weight:700}
-header h1{margin:8px 0 6px;font-size:26px;line-height:1.3}
-header p{margin:0;color:#cfd8ea;font-size:14px;line-height:1.7}
-.wrap{max-width:880px;margin:0 auto;padding:0 14px 40px}
-h2.sec{font-size:18px;margin:22px 0 4px;color:var(--blue)}
-.secsub{color:var(--mut);font-size:13px;margin:0 0 10px}
+body{margin:0;font-family:Inter,"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Noto Serif TC",serif}
+.topnav{background:var(--paper);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1140px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,"Noto Serif TC",serif;font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}
+.navlinks a:hover{color:#296252}
+@media(max-width:560px){.navlinks{gap:14px}.navlinks a{font-size:13px}}
+.masthead{color:#fff;padding:84px 18px 68px;margin-bottom:40px;background-color:var(--forest);background-image:radial-gradient(circle at 75% 34%, rgba(199,155,69,.58) 0 2px, transparent 3px),radial-gradient(circle at 78% 38%, transparent 0 92px, rgba(255,255,255,.18) 93px 94px, transparent 95px),linear-gradient(125deg,#0c211b 0%,#15372e 52%,#28594a 100%)}
+.masthead .in{max-width:880px;margin:0 auto}
+.kicker{margin-bottom:18px;color:#ead29f;font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.masthead h1{margin:0;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.15;letter-spacing:-.02em}
+.masthead p{max-width:730px;margin:20px 0 0;color:rgba(255,255,255,.82);font-size:clamp(1rem,2vw,1.15rem);line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 8px}
+.section-label{margin:28px 0 6px;color:#627069;font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h2.sec{font-size:1.5rem;margin:0 0 4px;color:var(--ink)}
+.secsub{color:var(--mut);font-size:.92rem;margin:0 0 12px;line-height:1.65}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(5,1fr)}}
-.tile{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px 10px;text-align:center;cursor:pointer;font-family:inherit}
-.tile:hover{border-color:var(--gold)}
-.tile .tn{font-size:16px;font-weight:700;color:var(--blue);display:block}
-.tile .tc{font-size:12px;color:var(--mut);display:block;margin-top:2px}
-.tile.on{border-color:var(--blue);background:#eef1f7}
-.randombar{margin:16px 0 4px;text-align:center}
-.randombtn{background:var(--gold);color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(204,152,46,.35)}
+.tile{border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:.75rem;padding:14px 6px 12px;text-align:center;cursor:pointer;font-family:inherit}
+.tile:hover{border-color:var(--gold2)}
+.tile .tn{font-family:Georgia,"Noto Serif TC",serif;font-size:17px;font-weight:700;color:var(--ink);display:block}
+.tile .tc{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:.1em;display:block;margin-top:3px}
+.tile.on{border-color:var(--forest);background:var(--forest)}
+.tile.on .tn{color:#fff}
+.tile.on .tc{color:#ead29f}
+.randombar{margin:20px 0 4px;text-align:center}
+.randombtn{background:var(--gold);color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(199,155,69,.35);font-family:inherit}
 .randombtn:active{transform:scale(.97)}
 .viewbar{display:flex;gap:8px;margin:18px 0 0}
-.viewbtn{flex:1;padding:11px 0;font-size:15px;font-weight:700;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-family:inherit}
-.viewbtn.on{background:var(--blue);color:#fff}
-.controls{background:var(--bg);padding:12px 0 8px}
-.searchlabel{font-size:13px;color:var(--mut);margin:0 0 6px}
-.search{width:100%;padding:12px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
-.search:focus{border-color:var(--gold)}
+.viewbtn{flex:1;padding:11px 0;font-size:15px;font-weight:700;border-radius:999px;border:1.5px solid var(--forest);background:#fff;color:var(--forest);cursor:pointer;font-family:inherit}
+.viewbtn.on{background:var(--forest);color:#fff}
+.controls{padding:14px 0 8px}
+.searchlabel{font-size:.88rem;color:var(--mut);margin:0 0 6px}
+.search{width:100%;padding:.7rem 1rem;font-size:1rem;border:1.5px solid #cfd4cf;border-radius:.6rem;background:#fff;color:#26302c;outline:none;font-family:inherit}
+.search:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(204,152,46,.18)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip.gold.on{background:var(--gold);border-color:var(--gold)}
-.meta{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;color:var(--mut);font-size:13px}
+.chip{flex:0 0 auto;border:1.5px solid var(--forest);background:#fff;color:var(--forest);border-radius:999px;padding:.45rem 1.05rem;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--gold2)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.chip.gold{border-color:#a87f2f;color:#7a5a12}
+.chip.gold:hover{border-color:var(--gold2)}
+.chip.gold.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;color:var(--mut);font-size:.88rem}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 3px rgba(0,36,97,.05)}
-.card h3{margin:0 0 6px 0;font-size:17px;line-height:1.4}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.tag{font-size:12px;border-radius:999px;padding:3px 9px;background:#eef1f7;color:var(--blue);font-weight:600}
-.tag.cat{background:#f7ecd4;color:#7a5a12}
+.card{background:#fff;border:1px solid var(--line);border-radius:.75rem;padding:18px;box-shadow:0 10px 26px rgba(20,52,44,.08)}
+.card h3{margin:0 0 8px;font-size:1.3rem;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;background:#e7edea;color:#296252;font-weight:700}
+.tag.cat{background:#f3ecdf;color:#8a6a1f}
 .tag.new{background:var(--gold);color:#fff}
-.tag.self{background:#4a5568;color:#fff}
-.row{font-size:14px;line-height:1.65;color:#333c48;margin:2px 0}
+.tag.self{background:var(--forest);color:#fff}
+.row{font-size:14.5px;line-height:1.7;color:#26302c;margin:2px 0}
 .row b{color:var(--mut);font-weight:600;margin-right:4px}
 .note{font-size:13px;color:var(--mut);line-height:1.6}
-.actions{display:flex;gap:8px;margin-top:10px}
-.btn{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:10px 0;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--blue);font-family:inherit}
-.btn.map{background:var(--blue);color:#fff}
-.cardwrap{position:relative;border-radius:14px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;text-align:center;text-decoration:none;border-radius:.6rem;padding:10px 0;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--forest);font-family:inherit}
+.btn.map{background:var(--forest);color:#fff}
+.btn.map:hover{background:#296252}
+.cardwrap{position:relative;border-radius:.75rem}
 .cardwrap.hl{animation:hl 2.4s ease}
-@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--gold),0 4px 18px rgba(204,152,46,.45)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--gold2),0 4px 18px rgba(204,152,46,.45)}100%{box-shadow:0 0 0 0 transparent}}
 .empty{padding:36px 0;text-align:center;color:var(--mut);font-size:15px}
-#map{height:70vh;min-height:380px;border-radius:14px;border:1px solid var(--line);z-index:1}
-.mapnote{color:var(--mut);font-size:13px;margin:8px 2px 0}
+#map{height:70vh;min-height:380px;border-radius:.75rem;border:1px solid var(--line);z-index:1}
+.mapnote{color:var(--mut);font-size:.88rem;margin:8px 2px 0;line-height:1.7}
 .pop b{font-size:15px}
-.pop .pa,.pop .ph{font-size:13px;color:#333c48;margin:3px 0;line-height:1.5}
-.pop a{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;text-decoration:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700}
-footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--mut);font-size:13px;line-height:1.8}
-footer a{color:var(--blue)}
+.pop .pa,.pop .ph{font-size:13px;color:#26302c;margin:3px 0;line-height:1.5}
+.pop a{display:inline-block;margin-top:6px;background:var(--forest);color:#fff;text-decoration:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700}
+.sitefoot{border-top:1px solid var(--line);margin-top:48px;padding:32px 16px 40px;text-align:center}
+.sitefoot .copy{color:#78817d;font-size:.875rem;font-style:italic}
+.sitefoot .note{color:#7b827f;font-size:.82rem;line-height:1.8;max-width:760px;margin:10px auto 0}
+.sitefoot a{color:#296252}
 </style>
 </head>
 <body>
-<header>
-<div class="kicker">金霸觀察｜FOOD</div>
+<nav class="topnav" aria-label="主要導覽"><div class="in"><a class="brand" href="../../">金霸觀察</a><div class="navlinks"><a href="../../#topics">主題分類</a><a href="../../#latest">最新文章</a><a href="../../portfolio.html">創作作品</a></div></div></nav>
+<header class="masthead"><div class="in">
+<div class="kicker">Food · 台南美食</div>
 <h1>台南網友推薦美食名單</h1>
 <p>2026 年 11 月底在 Threads 向網友徵集台南口袋名單，先整理出 47 間做成海報；感謝文發出後，留言又繼續補上更多在地愛店。這一頁把兩批名單全部收齊，逐間查證地址與營業時間——不用搜尋，打開往下滑就看得到全部店家；也可以依行政區、類別慢慢逛，或切到地圖模式看店家都分布在哪裡。</p>
-</header>
+</div></header>
 <div class="wrap">
+<div class="section-label">Browse by district</div>
 <h2 class="sec">依行政區逛</h2>
 <p class="secsub">點一個行政區，下方清單（和地圖）就會只留下那一區的店。</p>
 <div class="tiles" id="dtiles"></div>
+<div class="section-label">Browse by category</div>
 <h2 class="sec">依類別逛</h2>
 <p class="secsub">想吃什麼類型，先從這裡挑。</p>
 <div class="tiles" id="ctiles"></div>
@@ -101,11 +124,12 @@ footer a{color:var(--blue)}
 <div id="map"></div>
 <p class="mapnote" id="mapnote"></p>
 </div>
-<footer>
-名單來源：Threads 徵集篇與感謝篇的網友留言（感謝每一位熱情分享的脆友）。營業時間與地址為查證當下資料，出發前建議再以店家公告或 Google 地圖確認；標「未查得／未確認」者表示公開資料不足或來源不一致。地圖座標由 OpenStreetMap 依地址比對，少數店家地址無法精確定位，只出現在清單中。<br>
-原圖海報與徵集過程：<a href="https://www.threads.com/@tripndev/post/Dgc1Ycvj37G" target="_blank" rel="noopener">Threads 台南感謝篇</a>・<a href="https://jinweilin.github.io/">回金霸觀察首頁</a>
-</footer>
 </div>
+<footer class="sitefoot">
+<div class="copy">© 2026 金霸觀察</div>
+<p class="note">名單來源：Threads 徵集篇與感謝篇的網友留言（感謝每一位熱情分享的脆友）。營業時間與地址為查證當下資料，出發前建議再以店家公告或 Google 地圖確認；標「未查得／未確認」者表示公開資料不足或來源不一致。地圖座標由 OpenStreetMap 依地址比對，少數店家地址無法精確定位，只出現在清單中。<br>
+原圖海報與徵集過程：<a href="https://www.threads.com/@tripndev/post/Dgc1Ycvj37G" target="_blank" rel="noopener">Threads 台南感謝篇</a>・<a href="../../">返回首頁</a> · 美食</p>
+</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const SHOPS = [{"address": "台南市北區成功路 200 號", "by": "搖曳露營、蔡馥伊", "category": "麵包", "district": "北區", "group": "poster", "hours": "08:00–20:00", "name": "葡吉麵包店", "lat": 22.997452, "lng": 120.210744}, {"address": "台南市中西區國華街三段 177 號", "by": "來台南找時之幸福", "category": "小吃", "district": "中西區", "group": "poster", "hours": "05:00–17:00；週二休", "name": "一味品碗粿・魚羹", "lat": 22.993121, "lng": 120.197503}, {"address": "台南市中西區友愛街 206 巷 6 號（康樂市場 102 號）", "by": "來台南找時之幸福", "category": "小吃", "district": "中西區", "group": "poster", "hours": "10:30–17:00", "name": "阿財（詹）點心", "lat": 22.992481, "lng": 120.196445}, {"address": "台南市中西區府前路二段 106 號攤位（康樂市場內）", "by": "來台南找時之幸福", "category": "小吃", "district": "中西區", "group": "poster", "hours": "10:30–16:00", "name": "榮盛點心（榮盛米糕）", "lat": 22.991179, "lng": 120.195228}, {"address": "台南市中西區海安路二段 98 號", "by": "店家自薦", "category": "甜點", "district": "中西區", "group": "poster", "hours": "約 11:00–21:30；週三休", "name": "時之幸福（海安創始店）", "lat": 22.99675, "lng": 120.197295}, {"address": "台南市中西區忠義路二段 218 號", "by": "啊清哥", "category": "甜點", "district": "中西區", "group": "poster", "hours": "營業時間未確認", "name": "上鼎豆花", "lat": 22.997395, "lng": 120.204614}, {"address": "台南市中西區正興街 104 號", "by": "陳信輝", "category": "小吃", "district": "中西區", "group": "poster", "hours": "週六、日 12:00–18:00；週一、三、四 15:00–18:00", "name": "恰恰吧蘿蔔糕 正興街總店", "lat": 22.994264, "lng": 120.196889}, {"address": "台南市東區育樂街 220 號", "by": "黃耀翧（店家自薦）", "category": "餐廳", "district": "東區", "group": "poster", "hours": "11:00–14:30、16:30–21:30；週二休", "name": "京丼", "lat": 22.992485, "lng": 120.214484}, {"address": "無固定店面，依星期巡迴台南各大傳統市場（崇德市場、水仙宮市場、和緯黃昏市場等）", "by": "店家自薦", "category": "小吃", "district": "市場巡迴", "group": "poster", "hours": "上午場 08:30–11:00、下午場 15:00–18:00（依市場而異）", "name": "台南郭家豬腳"}, {"address": "台南市歸仁區文化街二段 16 號（仁壽宮前販售）", "by": "施仁凱（店家自薦）", "category": "餐廳", "district": "歸仁區", "group": "poster", "hours": "週六、日 16:00–18:00 前", "name": "凱旋國宴", "lat": 22.969824, "lng": 120.292924}, {"address": "台南市東區長榮路二段 148 號", "by": "店家自薦、Kobe Beef", "category": "餐廳", "district": "東區", "group": "poster", "hours": "11:00–14:00、17:00–22:00", "name": "梅鄉梅子雞-長榮店", "lat": 22.989312, "lng": 120.21998}, {"address": "台南市東區崇明路 479 號", "by": "店家自薦", "category": "輕食", "district": "東區", "group": "poster", "hours": "約 07:00–14:00", "name": "HANDWICH 奶油雲朵潛艇堡", "lat": 22.972734, "lng": 120.225053}, {"address": "台南市中西區青年路 129 號", "by": "Qg", "category": "早午餐", "district": "中西區", "group": "poster", "hours": "09:00–19:30（週五至日到 20:00）；週四休", "name": "Da capo（達可波）Brunch", "lat": 22.991962, "lng": 120.209877}, {"address": "台南市中西區赤崁街 7 號", "by": "台南蛋捲叔叔（店家自薦）", "category": "伴手禮", "district": "中西區", "group": "poster", "hours": "10:00–21:00", "name": "大師兄手工蛋捲", "note": "店名依留言線索推定", "lat": 22.998124, "lng": 120.201275}, {"address": "台南市安南區安寧街 156 號", "by": "浩朋", "category": "小吃", "district": "安南區", "group": "poster", "hours": "17:00–22:00 起（依星期不同，最晚至 23:30）", "name": "朋友鹹酥雞", "lat": 23.024839, "lng": 120.193685}, {"address": "台南市中西區府前路二段 17 號", "by": "陳怡先", "category": "小吃", "district": "中西區", "group": "poster", "hours": "11:00–20:30", "name": "RJ Lazy Cheese", "lat": 22.991116, "lng": 120.196313}, {"address": "台南市中西區國華街三段 17-1 號", "by": "Moncler", "category": "甜點", "district": "中西區", "group": "poster", "hours": "週一至五 13:00–19:00；週六日 12:00–19:30", "name": "阿信芒果冰", "lat": 22.998942, "lng": 120.199576}, {"address": "台南市中西區府前路一段 292 號", "by": "Moncler", "category": "飲品", "district": "中西區", "group": "poster", "hours": "營業時間未確認", "name": "公館手作人文茶飲", "lat": 22.99024, "lng": 120.199287}, {"address": "台南市中西區西門路一段 731 號", "by": "小夫", "category": "餐廳", "district": "中西區", "group": "poster", "hours": "11:30–14:30、17:30–20:30", "name": "佐藤咖哩 Sato Curry 台南店", "lat": 22.989099, "lng": 120.197285}, {"address": "台南市中西區保安路 59 號", "by": "Ming JAA", "category": "小吃", "district": "中西區", "group": "poster", "hours": "07:30–00:30", "name": "阿鳳浮水虱目魚羹", "lat": 22.990237, "lng": 120.196305}, {"address": "台南市中西區保安路 81 號", "by": "Ming JAA", "category": "小吃", "district": "中西區", "group": "poster", "hours": "10:30–21:00", "name": "葉鳳浮水魚羹", "lat": 22.990311, "lng": 120.195788}, {"address": "台南市中西區保安路 110 號", "by": "Ming JAA", "category": "小吃", "district": "中西區", "group": "poster", "hours": "08:00–19:00", "name": "林家魚皮（保安店）", "lat": 22.99071, "lng": 120.194922}, {"address": "台南市中西區海安路一段 100 號", "by": "Ming JAA", "category": "小吃", "district": "中西區", "group": "poster", "hours": "06:30–17:00", "name": "福生小食店", "lat": 22.989561, "lng": 120.195385}, {"address": "台南市東區富農街二段 77 號", "by": "店家自薦", "category": "甜點", "district": "東區", "group": "poster", "hours": "平日 13:00–22:00；假日 12:00–22:00", "name": "豆腐洋行（富農總店）", "lat": 22.987084, "lng": 120.23554}, {"address": "台南市中西區五妃街 100 號", "by": "店家自薦", "category": "餐廳", "district": "中西區", "group": "poster", "hours": "11:30–20:30；週日休", "name": "一家日式家庭料理", "lat": 22.982548, "lng": 120.207627}, {"address": "台南市中西區民族路二段 208 巷 9 號", "by": "店家自薦", "category": "甜點", "district": "中西區", "group": "poster", "hours": "11:30–18:30；週一、二休", "name": "島入冰店", "lat": 22.995164, "lng": 120.207633}, {"address": "台南市中西區府前路一段 353 號", "by": "王兆畿", "category": "小吃", "district": "中西區", "group": "poster", "hours": "週一至五 11:30–15:30；週六 11:30–14:30；週日休", "name": "夏家手工魚麵", "lat": 22.989963, "lng": 120.199341}, {"address": "台南市中西區府前路一段 367 號", "by": "王兆畿", "category": "飲品", "district": "中西區", "group": "poster", "hours": "10:00–22:00", "name": "甜又鮮飲料（府前門市）", "lat": 22.989996, "lng": 120.199032}, {"address": "台南市中西區友愛街 143 號", "by": "王兆畿", "category": "小吃", "district": "中西區", "group": "poster", "hours": "16:30–00:00", "name": "小杜意麵", "lat": 22.991516, "lng": 120.199085}, {"address": "台南市中西區海安路一段 66 號", "by": "王兆畿", "category": "小吃", "district": "中西區", "group": "poster", "hours": "08:30–19:30；週二休", "name": "矮仔成蝦仁飯", "lat": 22.989013, "lng": 120.195219}, {"address": "台南市北區公園南路 283 號", "by": "店家自薦", "category": "伴手禮", "district": "北區", "group": "poster", "hours": "10:00–18:00", "name": "One Day Cookies 純手工餅乾專賣店", "lat": 23.001326, "lng": 120.208743}, {"address": "台南市南區夏林路 143 號", "by": "店家自薦", "category": "餐廳", "district": "南區", "group": "poster", "hours": "11:00–22:00", "name": "品克牛排館（原肉主義）", "lat": 22.980638, "lng": 120.195354}, {"address": "台南市北區東豐路 225 號", "by": "店家自薦", "category": "咖啡", "district": "北區", "group": "poster", "hours": "10:00–19:00", "name": "CHiLLViBE", "lat": 23.0031, "lng": 120.220616}, {"address": "台南市中西區國華街二段 146 號", "by": "店家自薦", "category": "甜點", "district": "中西區", "group": "poster", "hours": "週二至日 14:00–19:30；週一休", "name": "踏噗港式雞蛋仔-臺南總店", "lat": 22.991006, "lng": 120.19686}, {"address": "台南市中西區中山路 110 號", "by": "店家自薦", "category": "餐廳", "district": "中西區", "group": "poster", "hours": "11:00–14:00、16:30–21:00", "name": "金波日式炸物食飯店", "lat": 22.994885, "lng": 120.209011}, {"address": "台南市中西區樹林街二段 111 號", "by": "Goodbuy", "category": "咖啡", "district": "中西區", "group": "poster", "hours": "11:00–18:00（店休日每月公告）", "name": "ゴゴ台所 Gogo Daidokoro", "lat": 22.985865, "lng": 120.203613}, {"address": "台南市中西區尊王路 8 號", "by": "蔡馥伊", "category": "小吃", "district": "中西區", "group": "poster", "hours": "14:00–18:00（售完為止）", "name": "草包生煎", "lat": 22.991818, "lng": 120.194996}, {"address": "台南市中西區金華路三段 197 號", "by": "蔡馥伊", "category": "甜點", "district": "中西區", "group": "poster", "hours": "約 12:30–18:00", "name": "游爸爸白糖粿蕃薯椪", "note": "擺攤地點可能變動，出發前建議先電話確認", "lat": 22.994217, "lng": 120.193322}, {"address": "台南市北區海安路三段 55 號", "by": "蔡馥伊", "category": "甜點", "district": "北區", "group": "poster", "hours": "12:30–22:30；週一休", "name": "黃火木舊台味冰店（海安店）", "lat": 23.002132, "lng": 120.199155}, {"address": "台南市北區金華路五段 3 號", "by": "店家自薦", "category": "餐廳", "district": "北區", "group": "poster", "hours": "17:00–00:30；週一休", "name": "五發嘍小炒", "lat": 23.002049, "lng": 120.196338}, {"address": "台南市中西區友愛街 8 號", "by": "店家自薦", "category": "咖啡", "district": "中西區", "group": "poster", "hours": "10:00–20:00", "name": "FULA COFFEE 芙拉咖啡（美術店）", "lat": 22.992124, "lng": 120.196375}, {"address": "台南市仁德區文華路三段 428 巷 111 號", "by": "店家自薦", "category": "伴手禮", "district": "仁德區", "group": "poster", "hours": "10:00–18:00", "name": "阿嬤的珍藏", "lat": 22.972372, "lng": 120.244576}, {"address": "台南市新市區華興街 123 號", "by": "楊舒妤", "category": "餐廳", "district": "新市區", "group": "poster", "hours": "11:00–14:00、16:00–21:00；週日休", "name": "采東漓酸菜白肉鍋", "lat": 23.076721, "lng": 120.292199}, {"address": "台南市中西區青年路 66 號", "by": "Chi 紀", "category": "餐酒館", "district": "中西區", "group": "poster", "hours": "18:00–02:30（週五、六至 03:30）", "name": "萬老木炭行（Loudmoon Bar）", "lat": 22.992069, "lng": 120.207349}, {"address": "台南市中西區民族路二段 180 號", "by": "店家自薦", "category": "餐廳", "district": "中西區", "group": "poster", "hours": "依星期不同，約 11:30–15:30、17:30–23:30", "name": "Oganna 黑瓶子直火燒肉", "lat": 22.996644, "lng": 120.203467}, {"address": "台南市中西區民族路三段 206 號", "by": "葉莉亞", "category": "麵包", "district": "中西區", "group": "poster", "hours": "12:30–19:00 或售完；週四、五休（以店家公告為準）", "name": "灃頌 FountSong Bakery", "lat": 22.999589, "lng": 120.194253}, {"address": "台南市中西區府前一街 103 巷 32 號", "by": "版主自選", "category": "早午餐", "district": "中西區", "group": "self", "hours": "09:30–16:00；週三休", "name": "予你早午餐 To Ü Brunch", "lat": 22.995182, "lng": 120.187843}, {"address": "台南市中西區民族路三段 89 號", "by": "版主自選", "category": "小吃", "district": "中西區", "group": "self", "hours": "17:00–00:00；週一休", "name": "阿江鱔魚意麵", "lat": 22.99834, "lng": 120.197036}, {"address": "台南市歸仁區民權十街 9 號", "by": "店家自薦", "category": "小吃", "district": "歸仁區", "group": "new", "hours": "營業時間未查得", "name": "易哥刈包", "lat": 22.966446, "lng": 120.285978}, {"address": "台南市東區台南火車站 2 號出入口（車站內）", "by": "Moon LI", "category": "飲品", "district": "東區", "group": "new", "hours": "週一至四 10:00–21:30；週五至日 10:00–22:00", "name": "木子樑室 台南火車站店", "note": "品牌另有多間分店，此為依留言線索（台南車站 B1 清單）對應的火車站店", "lat": 22.996535, "lng": 120.211039}, {"address": "台南市中西區海安路二段 118 號", "by": "Art.J", "category": "餐廳", "district": "中西區", "group": "new", "hours": "11:00–14:30、17:00–21:30；週二休", "name": "主廚帽印度餐廳", "note": "已移址至現址（舊址民權路三段 201 號）", "lat": 22.995595, "lng": 120.196954}, {"address": "台南市中西區開山路 52 巷 12 號", "by": "Jean", "category": "甜點", "district": "中西區", "group": "new", "hours": "11:30–18:00；週一至三休", "name": "想打滾", "lat": 22.986809, "lng": 120.209395}, {"address": "台南市中西區開山路 9 號", "by": "Jean", "category": "小吃", "district": "中西區", "group": "new", "hours": "07:30–16:00；週二、三休", "name": "上舜碗粿", "lat": 22.986809, "lng": 120.209395}, {"address": "台南市中西區開山路 82 之 1 號", "by": "Jean", "category": "小吃", "district": "中西區", "group": "new", "hours": "06:30–13:30；不定休", "name": "永記虱目魚丸", "note": "留言原名「永記魚丸湯」", "lat": 22.986809, "lng": 120.209395}, {"address": "台南市中西區開山路 3 巷 27 號", "by": "Jean", "category": "小吃", "district": "中西區", "group": "new", "hours": "08:30–16:30（售完為止）", "name": "祿記包子（包仔祿）", "lat": 22.991784, "lng": 120.206539}, {"address": "台南市安平區安平路 742 號", "by": "喝雅郎（店家自薦）", "category": "小吃", "district": "安平區", "group": "new", "hours": "週一至六 11:00–20:00；週日 09:00–21:00", "name": "銘峰鮮蝦餅", "lat": 22.999995, "lng": 120.163201}, {"address": "台南市中西區中正路 110 號", "by": "店家自薦", "category": "飲品", "district": "中西區", "group": "new", "hours": "週一至四 10:00–20:00；週五 10:00–21:00；週六、日 11:00–21:00", "name": "60 Plus Tea Shop", "lat": 22.992577, "lng": 120.200121}, {"address": "台南市北區西門路三段 150 號", "by": "店家自薦", "category": "甜點", "district": "北區", "group": "new", "hours": "18:00–02:00（週一、四 16:00–02:00；公休看店家 IG）", "name": "巨蟹女孩雞蛋糕／南漂店", "lat": 23.002294, "lng": 120.203383}, {"address": "台南市東區林森路二段 101 巷 5 號", "by": "店家帳號留言", "category": "小吃", "district": "東區", "group": "new", "hours": "11:30–19:00；公休以店家 IG 公告為主", "name": "唐唐鍋燒冰果室", "lat": 22.990253, "lng": 120.224078}, {"address": "台南市新市區華興街 101 號 1 樓", "by": "店家邀請", "category": "飲品", "district": "新市區", "group": "new", "hours": "10:15–21:15", "name": "101 果汁霸", "lat": 23.076976, "lng": 120.293709}, {"address": "台南市新營區民治路 208 號", "by": "晴天", "category": "小吃", "district": "新營區", "group": "new", "hours": "05:30–13:30；週三休", "name": "沈記豬頭飯", "lat": 23.30831, "lng": 120.304674}, {"address": "台南市中西區永華一街 76 號", "by": "Han❤", "category": "餐廳", "district": "中西區", "group": "new", "hours": "11:30–18:30；僅週三至六營業", "name": "來結氷廳 Lai Ja（結冰廳）", "lat": 22.99026, "lng": 120.189342}, {"address": "台南市中西區友愛街 34 號", "by": "羚老師", "category": "小吃", "district": "中西區", "group": "new", "hours": "06:00–18:30；週一休", "name": "檨仔林阿全碗粿", "lat": 22.991124, "lng": 120.201503}, {"address": "台南市中西區永福路二段 178 號", "by": "羚老師", "category": "小吃", "district": "中西區", "group": "new", "hours": "08:00–14:00；週二休", "name": "廟口清燉牛肉麵", "lat": 22.995646, "lng": 120.201944}, {"address": "台南市中西區金華路三段 122 號", "by": "羚老師", "category": "餐廳", "district": "中西區", "group": "new", "hours": "08:00–13:00；週一、二休", "name": "南人碳明治", "lat": 22.991906, "lng": 120.193052}, {"address": "台南市中西區成功路 485 號", "by": "羚老師", "category": "小吃", "district": "中西區", "group": "new", "hours": "05:30–08:30；週一休", "name": "明和菜粽", "lat": 23.001554, "lng": 120.195423}, {"address": "台南市中西區尊王路 110 號", "by": "羚老師", "category": "餐廳", "district": "中西區", "group": "new", "hours": "11:30–15:30、17:00–20:00；週一、二休", "name": "ABC Burger", "lat": 22.992, "lng": 120.19483}, {"address": "台南市中西區保安路 47 號", "by": "羚老師", "category": "小吃", "district": "中西區", "group": "new", "hours": "10:00–20:00；週一、二休", "name": "茂雄蝦仁肉圓", "lat": 22.990202, "lng": 120.196501}, {"address": "台南市中西區府前路一段 210 號", "by": "羚老師", "category": "小吃", "district": "中西區", "group": "new", "hours": "06:00–14:00；週三休", "name": "第三代虱目魚丸", "lat": 22.989134, "lng": 120.205071}, {"address": "台南市關廟區中正路 751 號", "by": "小米", "category": "小吃", "district": "關廟區", "group": "new", "hours": "06:00–11:00；週一休", "name": "嘉祥粿仔店（嘉祥肉粿）", "lat": 22.968584, "lng": 120.353669}, {"address": "台南市關廟區中央路 241 號", "by": "小米", "category": "小吃", "district": "關廟區", "group": "new", "hours": "營業時間未查得", "name": "味津鄉關廟魯麵", "lat": 22.960946, "lng": 120.32775}, {"address": "台南市關廟區大富街 259 號", "by": "小米", "category": "麵包", "district": "關廟區", "group": "new", "hours": "09:00–19:00（週日到 18:00）；週一休", "name": "阿咪鳳梨吐司", "lat": 22.95624, "lng": 120.327723}, {"address": "台南市關廟區文衡路牌樓對面", "by": "小米", "category": "小吃", "district": "關廟區", "group": "new", "hours": "09:00–17:00（週六、日到 17:30）；週一、二休", "name": "關廟廟口阿財香腸", "lat": 22.96748, "lng": 120.32609}, {"address": "台南市關廟區中央路 252 號機車停車場旁", "by": "小米", "category": "甜點", "district": "關廟區", "group": "new", "hours": "僅週六、日 07:30–12:00", "name": "百頁番薯糖", "lat": 22.96008, "lng": 120.330798}, {"address": "台南市東區裕農路 602-1 號", "by": "小米", "category": "餐廳", "district": "東區", "group": "new", "hours": "11:30–14:00、17:00–21:00；週一休", "name": "悅嵐鐵板燒", "lat": 22.988508, "lng": 120.23509}, {"address": "台南市東區裕農路 600 號", "by": "小米", "category": "餐廳", "district": "東區", "group": "new", "hours": "16:30–21:00；週一休", "name": "岡山劉羊肉", "lat": 22.988426, "lng": 120.235118}, {"address": "台南市東區裕農路 742 號", "by": "小米", "category": "餐廳", "district": "東區", "group": "new", "hours": "10:30–14:00、16:30–20:00；週日休", "name": "尤家餐館", "lat": 22.988717, "lng": 120.237928}, {"address": "台南市佳里區延平路 264 號", "by": "小米", "category": "小吃", "district": "佳里區", "group": "new", "hours": "11:00–14:00、16:30–20:30；週二休", "name": "御鱔房", "lat": 23.15991, "lng": 120.178584}, {"address": "台南市佳里區新生路 570 號", "by": "小米", "category": "甜點", "district": "佳里區", "group": "new", "hours": "11:00–22:00；週一休", "name": "植朵輕甜品", "lat": 23.15801, "lng": 120.165885}, {"address": "台南市將軍區西華里 38 號", "by": "小米", "category": "甜點", "district": "將軍區", "group": "new", "hours": "僅週六、日 12:00–20:00", "name": "穀米田", "lat": 23.199894, "lng": 120.156737}, {"address": "台南市新營區民治路 35 號", "by": "小米", "category": "餐廳", "district": "新營區", "group": "new", "hours": "11:00–14:30、17:00–20:30", "name": "懶的丼", "lat": 23.31078, "lng": 120.317012}, {"address": "台南市安平區平豐路 435 號", "by": "店家自薦", "category": "火鍋", "district": "安平區", "group": "new", "hours": "11:00–23:30", "name": "牛園火鍋 安平店", "note": "另有屏東市信義路分店，此列台南安平店", "lat": 22.994396, "lng": 120.163677}, {"address": "台南市安南區安富街 357 號", "by": "店家自薦", "category": "飲品", "district": "安南區", "group": "new", "hours": "08:30–20:00", "name": "鶴茶樓（安富店）", "lat": 23.025945, "lng": 120.193127}, {"address": "台南市安南區海佃路一段 237 號", "by": "Kai🌈", "category": "小吃", "district": "安南區", "group": "new", "hours": "14:00–22:30", "name": "順伯雞翅", "lat": 23.024466, "lng": 120.191639}, {"address": "台南市中西區保安路 74 號", "by": "慧枚", "category": "小吃", "district": "中西區", "group": "new", "hours": "08:30–22:00", "name": "阿文米粿", "lat": 22.990454, "lng": 120.196122}, {"address": "台南市中西區國華街三段 6 號", "by": "慧枚", "category": "甜點", "district": "中西區", "group": "new", "hours": "12:00–19:00（週六、日到 19:30）", "name": "亞米甜甜圈專賣店", "lat": 22.993629, "lng": 120.197589}, {"address": "台南市中西區府前路二段 189 號", "by": "慧枚", "category": "甜點", "district": "中西區", "group": "new", "hours": "12:00–22:00", "name": "冰塔職人雪花（府前店）", "lat": 22.99142, "lng": 120.192541}, {"address": "台南市中西區萬昌街 29 號", "by": "店家自薦", "category": "小吃", "district": "中西區", "group": "new", "hours": "12:00–20:00；週一休", "name": "一農手工甜不辣", "lat": 22.99, "lng": 120.210085}, {"address": "台南市東區懷恩街 2-10 號", "by": "荷芯藥局", "category": "甜點", "district": "東區", "group": "new", "hours": "12:00–19:30", "name": "格那修手作蛋糕", "note": "留言以帳號 @ganache2012 推薦，「格那修」即 ganache 音譯", "lat": 22.989413, "lng": 120.219362}, {"address": "台南市中西區府前路一段 327 號", "by": "店家自薦", "category": "小吃", "district": "中西區", "group": "new", "hours": "17:00–24:00（週六、日另有 11:00–14:00）；週一、二休", "name": "木木海產粥", "lat": 22.989865, "lng": 120.199861}, {"address": "台南市北區北安路一段 6 號", "by": "網友標記推薦", "category": "小吃", "district": "北區", "group": "new", "hours": "04:00–12:00；週二休", "name": "尚好吃牛肉湯", "lat": 23.017997, "lng": 120.208133}];
