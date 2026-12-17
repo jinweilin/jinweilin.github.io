@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我只對一個人說話：一個人指揮一支 AI 開發團隊的方法 — 金霸趴趴走</title>
+<meta name="description" content="Agent 越多，管理成本越高。我的做法是分層指揮：我只對大 PM Muse 交辦，它派工給指揮官凱撒，凱撒再調度底下的專職 agent 團隊，透過訊息房間溝通、GitHub 留底。附第一張任務從派工到合併的完整實測紀錄，以及這套架構的優勢分析。">
+<meta property="og:title" content="我只對一個人說話：一個人指揮一支 AI 開發團隊的方法">
+<meta property="og:description" content="我只交辦、只拍板；大 PM 管專案與驗收，小 PM 指揮專職 agent 團隊。附真實任務實測紀錄。">
+<meta property="og:image" content="https://jinweilin.github.io/tech/one-person-ai-dev-team/team-layers-labeled.webp">
+<meta property="og:type" content="article">
+<style>
+  :root{
+    --bg:#FAFAF7; --ink:#1c2430; --muted:#5b6572;
+    --blue:#002461; --gold:#CC982E; --red:#b3261e;
+    --card:#ffffff; --line:#e5e0d5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+    line-height:1.75;font-size:16.5px}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+  header{border-bottom:3px solid var(--gold);padding-bottom:18px;margin-bottom:22px}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px}
+  h1{font-size:30px;line-height:1.35;margin:8px 0 6px;color:var(--blue)}
+  .sub{color:var(--muted);margin:0}
+  h2{font-size:21px;color:var(--blue);margin:34px 0 10px;
+    border-left:5px solid var(--gold);padding-left:10px}
+  h3{font-size:17.5px;margin:22px 0 6px;color:var(--ink)}
+  p{margin:8px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .card h3{margin-top:2px}
+  figure{margin:18px 0;text-align:center}
+  figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+  figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+  .hero img{max-width:520px;width:100%}
+  ul,ol{margin:6px 0 10px;padding-left:22px}
+  li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;font-size:15.5px}
+  th{background:var(--blue);color:#fff}
+  a{color:var(--blue);font-weight:600}
+  .small{font-size:13.5px;color:var(--muted)}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;
+    color:var(--muted);font-size:14px}
+  .jb{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">金霸趴趴走 · AI Agent 實作筆記</div>
+  <h1>我只對一個人說話：一個人指揮一支 AI 開發團隊的方法</h1>
+  <p class="sub">我只交辦、只拍板；一位大 PM 管專案與驗收，一位小 PM 指揮專職團隊執行。這不是投影片上的架構圖，是我已經實際跑通一張任務的系統。</p>
+</header>
+
+<p>Agent 越多，不代表產能越高。真正的問題通常是：每個人都要你親自下指令、每件事都要你自己追進度，最後你不是在用 AI 團隊，你是在當 AI 團隊的客服。</p>
+<p>所以我把指揮方式改成分層管理，就像經營一家小公司：<strong>我只對一位大 PM 說話</strong>，大 PM 派工給一位小 PM 指揮官，指揮官再調度底下的專職團隊。拆解、派工與驗收交給架構處理；追蹤與完成回報的自動化，是目前還在補的一段。</p>
+
+<figure class="hero">
+  <img src="team-layers-labeled.webp" alt="分層指揮插圖：我、大 PM、指揮官、專職 agent 團隊">
+  <figcaption>分層指揮：我只對大 PM 說話，小 PM 指揮專職團隊。</figcaption>
+</figure>
+
+<h2>四個角色，各管一段</h2>
+
+<div class="card">
+  <h3>我本人：只交辦、只拍板</h3>
+  <p>我只做兩件事：把需求講清楚，以及在關鍵節點做決定。合併程式、發佈、擴大範圍這類動作，沒有我的批准就不會發生。設計上，我不需要盯進度，也不逐一指揮底下的 agent；現階段完成回報還沒自動化，偶爾仍要主動查詢，這是已知缺口。</p>
+</div>
+
+<div class="card">
+  <h3>大 PM Muse：掌握專案、交辦與驗收</h3>
+  <p>Muse 是我的個人助理，也是整個架構的單一入口。它掌握各專案的 GitHub，負責把我的需求整理成任務票、寫明驗收條件、透過訊息房間派工，最後讀回程式變更與測試結果驗收，再把結論彙整給我。我不需要知道底下有幾個 agent 在跑，我只需要知道結果對不對。</p>
+</div>
+
+<div class="card">
+  <h3>小 PM 凱撒：拆解、調度、追進度</h3>
+  <p>在我的 agent 運行環境裡，有一位指揮官，名字叫凱撒。他只接大 PM 派下來的任務，負責判斷任務等級、拆解工作、排進佇列、調度底下的專職團隊，並回報狀態。他不直接對我，我也不直接指揮他的部隊，權責分得很乾淨。</p>
+</div>
+
+<div class="card">
+  <h3>專職團隊：各做自己那一段</h3>
+  <p>底下是各種專職角色：有人做系統分析、有人做系統設計、有人寫程式、有人做測試與測試報告，之後還能加安全檢查這類專職。每個 agent 只接自己那一類的工作，產出回到 GitHub，等待驗收。目前實測跑通的是寫程式這一段，其他角色是已定義、逐步補齊的編制。</p>
+</div>
+
+<h2>這套架構有什麼優勢？</h2>
+
+<p>用了一段時間，我認為優勢不在 agent 有多聰明，而在管理方式。具體來說有六點：</p>
+
+<div class="card">
+  <h3>一、我的腦袋只裝一件事</h3>
+  <p>單一入口最大的好處是認知負擔低。不管底下有三個還是三十個 agent，我面對的永遠是同一個窗口、同一個回報格式。團隊可以放大，我的管理成本不會跟著放大。</p>
+</div>
+
+<div class="card">
+  <h3>二、加人不用改流程</h3>
+  <p>新專職角色加入時，只要定義清楚它接什麼工作、產出什麼格式，掛到指揮官底下就好。我和大 PM 的溝通方式完全不用變。這是分層架構最實際的擴充性：長的是團隊，不是我的工作量。</p>
+</div>
+
+<div class="card">
+  <h3>三、每件事都查得到帳</h3>
+  <p>需求、驗收條件、程式變更、測試結果全部留在 GitHub，訊息房間只負責通知。誰做了什麼、依據什麼做的、驗收過了沒有，隨時可以查證，不靠任何人的記憶，也不用在聊天紀錄裡大海撈針。</p>
+</div>
+
+<div class="card">
+  <h3>四、做的人和驗的人分開</h3>
+  <p>寫程式的 agent 不驗收自己的成果，驗收由大 PM 讀回變更內容與測試結果來做，最後合併還要我批准。三層把關之下，「自己寫、自己宣布滿分」這種事不會發生。</p>
+</div>
+
+<div class="card">
+  <h3>五、時間被放大了</h3>
+  <p>任務是佇列式的，晚上派工、早上看成果。我睡覺的時間，團隊可以排隊處理工作；我醒來的時間，只花在拍板和驗收上。人的時間用在決策，機器的時間用在執行，這是槓桿真正的來源。</p>
+</div>
+
+<div class="card">
+  <h3>六、風險被切小了</h3>
+  <p>每個角色的權限和工作範圍都有限，單一 agent 出錯，影響只會停在它那一段，還有驗收和批准兩道閘門擋著。不同角色甚至可以使用不同模型，避免整個團隊共享同一個盲點。</p>
+</div>
+
+<h2>溝通管道：房間負責通知，GitHub 負責留底</h2>
+
+<p>這套架構有兩條溝通管道，分工不能混：</p>
+<ul>
+  <li><strong>訊息房間</strong>：大 PM、指揮官與各 agent 之間即時傳訊息的地方，負責派工、查詢與回報。訊息是通知，講完就過了。</li>
+  <li><strong>GitHub 任務票與程式變更申請（PR）</strong>：耐久的任務帳本。需求、驗收條件、程式變更、測試結果與審查紀錄全部留在這裡，隨時可以查證。</li>
+</ul>
+<p>兩邊用任務編號互相對照。房間裡說「派工某張票」，GitHub 上就有一張對應的票；執行完成產出 PR，房間再回報連結。沒有帳本的派工是聊天，沒有通知的帳本是死檔案，兩個都要有。</p>
+
+<h2>一張任務的完整旅程</h2>
+
+<figure>
+  <img src="workflow-labeled.webp" alt="任務票在 agent 流水線上傳遞：開票、指揮官登記排隊、開發、測試、合併">
+  <figcaption>一張任務的旅程：開票、登記排隊、開發、測試、驗收合併。</figcaption>
+</figure>
+
+<ol>
+  <li><strong>交辦</strong>：我把需求告訴大 PM，一句話就好。</li>
+  <li><strong>開票</strong>：大 PM 在 GitHub 建立或確認任務票，寫明範圍與驗收條件。</li>
+  <li><strong>派工</strong>：大 PM 在房間裡把任務派給指揮官凱撒。</li>
+  <li><strong>分級排隊</strong>：凱撒判斷任務等級，登記進執行佇列。</li>
+  <li><strong>執行</strong>：主機端的專職 agent 接手，依規範開發、跑測試、開 PR。</li>
+  <li><strong>驗收</strong>：大 PM 讀回 PR 的變更內容與測試結果，確認範圍與驗收條件一致。</li>
+  <li><strong>拍板合併</strong>：我批准後才合併，任務票隨之關閉。</li>
+</ol>
+
+<h2>治理規範：先分級，再動工</h2>
+
+<p>Agent 團隊最怕的不是做太慢，是小事大做、大事亂做。所以每個任務動工前先分三級，流程輕重跟著等級走：</p>
+
+<table>
+  <tr><th>等級</th><th>適用範圍</th><th>流程</th></tr>
+  <tr><td><strong>小改</strong></td><td>單一檔案、無行為變更（錯字、註解、文案）</td><td>直接改，跑受影響測試，發 PR</td></tr>
+  <tr><td><strong>單模組</strong></td><td>單一模組內的功能或修正</td><td>精簡需求分析與規格，新分支開發，自我審查</td></tr>
+  <tr><td><strong>跨模組</strong></td><td>跨模組、改介面、動資料表、金流或個資</td><td>完整規格、切子任務、硬性閘門、分工審查</td></tr>
+</table>
+
+<p>關鍵原則只有一句：<strong>閘門不能跳站</strong>。大任務沒有批准就不能開發，範圍要擴大就要重新批准，合併程式永遠需要人點頭。Agent 可以跑得快，但不能自己改規則。</p>
+
+<h2>實測紀錄：第一張任務真的跑通了</h2>
+
+<p>2026 年 12 月，我用一張真實的小任務驗證整條鏈路：一個 Java 專案的報告頁尾時區說明，程式早已改成依會員時區顯示，註解卻還寫著固定時區。這是典型的小改，單行註解修正。</p>
+<ul>
+  <li><strong>凌晨派工</strong>：我交辦後，大 PM 在房間裡派工給凱撒，凱撒分級後登記佇列，狀態回報排隊中。</li>
+  <li><strong>上午執行</strong>：主機端 agent 接手完成，開出 PR，變更只有一行註解，驗證流程與 CI 檢查都通過；入口測試因本機服務未啟動而略過，PR 裡有明講。</li>
+  <li><strong>中午驗收合併</strong>：大 PM 讀回 PR 內容逐項核對，我批准後合併，任務票自動關閉。</li>
+</ul>
+<p>從交辦到合併，我需要親自拍板的節點只有派工確認與批准合併；中間的狀態查詢，反而暴露了完成回報還沒自動化的缺口。</p>
+
+<h2>踩過的坑：三個真實教訓</h2>
+
+<div class="card">
+  <h3>一、功能沒設定完成，佇列就不會動</h3>
+  <p>第一晚任務排進佇列後，七個小時沒有動靜。查證後才確認：不是架構的問題，而是當時執行端接手的設定還沒完成，派工只完成了登記，沒有人把任務撿起來做。設定補齊後，任務上午就執行完成並開出 PR。教訓是上線前要把整條鏈路實際跑通一次，確認每一段的觸發條件都接上了，否則「已派工」會給人已經在做的錯覺。</p>
+</div>
+
+<div class="card">
+  <h3>二、完成回報不能靠人主動查</h3>
+  <p>PR 其實上午就開好了，但房間裡沒有任何完成通知，是我們主動查詢才發現的。執行結束必須自動回報 PR 連結到房間，這是目前架構還沒補上的一段，也是下一步的優先事項。</p>
+</div>
+
+<div class="card">
+  <h3>三、身分無法驗證的確認，不算確認</h3>
+  <p>我曾透過大 PM 傳「主機確認」給凱撒，他直接回覆：他無法驗證這個身分。這是對的。聊天訊息裡的自我宣稱不能當授權依據，真正的批准要落在 GitHub 的合併動作與帳號權限上。</p>
+</div>
+
+<h2>自己搭，需要三個零件</h2>
+
+<p>這套架構不綁特定產品，概念上只需要三個零件：</p>
+<ul>
+  <li><strong>訊息房間</strong>：agent 之間派工與通知的通道，重點是身分可辨、訊息可查。</li>
+  <li><strong>任務帳本</strong>：GitHub 任務票與 PR，需求、驗收條件、變更與測試結果全部留底。</li>
+  <li><strong>執行端</strong>：在主機上接手開發的 agent，依治理規範開分支、跑測試、發 PR。</li>
+</ul>
+<p>三個零件接起來，再加上分級與批准閘門，就是最小可用版本。先跑通一張小任務，再逐步放大團隊。</p>
+
+
+<h2>用到的技術：以開源工具為主</h2>
+
+<p>這套架構刻意以開源工具和開放協定為主，理由很實際：工具可以換、平台可以搬，組織和流程不要被綁死。以下逐項說明實際用到的技術，以及各自的開源狀態，不把商業服務說成開源。</p>
+
+<table>
+  <tr><th>技術</th><th>在架構中的用途</th><th>開源狀態</th></tr>
+  <tr><td><strong>OAB（Open Agent Broker）</strong></td><td>Agent 調度平台：接收訊息、調度工作階段、管理通道與權限，把工作交給底下不同後端的 agent</td><td>開源，MIT 授權，Rust 實作</td></tr>
+  <tr><td><strong>ACP（Agent Client Protocol）</strong></td><td>OAB 與 coding agent 之間的溝通協定，讓不同 agent 後端用同一種介面接進來</td><td>開放協定，Apache 2.0</td></tr>
+  <tr><td><strong>MCP（Model Context Protocol）</strong></td><td>大 PM 連接訊息房間與外部工具的標準介面，派工與查詢都走 MCP 工具</td><td>開放標準，規格與 SDK 開源</td></tr>
+  <tr><td><strong>Switchboard 訊息房間</strong></td><td>自建的 agent 訊息房間：身分由系統標記、訊息可查、支援長輪詢等待回覆</td><td>自家實作，介面走 MCP</td></tr>
+  <tr><td><strong>Tailscale 與 WireGuard</strong></td><td>私有網路：大 PM 與 OAB 主機之間走加密私有連線，不對外開放管理埠</td><td>用戶端開源（BSD-3），協調服務為商業託管</td></tr>
+  <tr><td><strong>GitHub</strong></td><td>任務帳本：issue、PR、CI 檢查與合併紀錄，大 PM 透過 API 驗收</td><td>商業平台，流程與 API 為業界標準</td></tr>
+  <tr><td><strong>Discord</strong></td><td>羅馬團隊 4 月起的原始運作平台，搬到 OAB 後流程無縫接軌</td><td>商業平台</td></tr>
+  <tr><td><strong>Muse</strong></td><td>大 PM 本人：個人 AI 助理，負責交辦、追蹤與驗收</td><td>商業服務</td></tr>
+  <tr><td><strong>Agent 後端模型</strong></td><td>羅馬團隊各角色使用不同後端（例如 Claude、Grok、Devin），分散盲點</td><td>商業模型，透過 ACP 介面接入</td></tr>
+  <tr><td><strong>jb-dev-workflow</strong></td><td>自家開發治理規範：任務分級、批准閘門、驗證腳本，寫在專案的 AGENTS.md</td><td>自家規範，隨專案版控</td></tr>
+  <tr><td><strong>Playwright</strong></td><td>專案的端到端（E2E）測試框架，驗證使用者流程</td><td>開源，Apache 2.0，Microsoft 維護</td></tr>
+  <tr><td><strong>GitHub Pages</strong></td><td>本站的靜態網站託管，文章就是純 HTML</td><td>商業平台免費託管</td></tr>
+</table>
+
+<p>案例專案本身的程式語言與建置工具與這套架構無關，換任何專案都能跑，所以不列入上表。</p>
+
+<p>選型原則只有一句：<strong>調度層與協定層用開源，模型層保持可替換</strong>。OAB、ACP、MCP 都是開放的，換模型不用換組織；哪天某個後端不好用了，換掉那個角色的後端就好，流程完全不受影響。</p>
+
+<h2>參考依據</h2>
+
+<ul>
+  <li><a href="https://github.com/openabdev/openab">OpenAB 官方專案（openabdev/openab）</a>：平台定位、MIT 授權、支援的聊天平台與 agent 後端。</li>
+  <li><a href="https://openab.dev/">OpenAB 官方網站</a>：開源社群與產品線說明。</li>
+  <li><a href="https://agentic-ai.readthedocs.io/en/latest/Standards/agent-client-protocol/">Agent Client Protocol（ACP）說明</a>：開放協定、JSON-RPC 傳輸、Apache 2.0 授權。</li>
+  <li><a href="https://wiki.openlakehouse.io/wiki/Model_Context_Protocol">Model Context Protocol（MCP）說明</a>：開放標準的由來、治理與授權狀態。</li>
+  <li><a href="https://github.com/microsoft/playwright">Playwright 官方專案</a>：E2E 測試框架，Apache 2.0。</li>
+  <li><a href="../openab-roman-team/">《OpenAB 與羅馬團隊：我們如何打造多 Agent 開發組織》</a>：羅馬團隊編制、角色後端與眾議院設計。</li>
+</ul>
+<p class="small">技術狀態查證於 2026-12-17；開源授權與專案現況以各官方專案頁面為準。</p>
+
+<h2>最後，介紹一下底層的 OAB</h2>
+
+<p>這支團隊跑在 <strong>OAB（Open Agent Broker）</strong> 上。OAB 不是一個 AI 模型，而是一個 agent 調度平台：它負責接收訊息、調度工作階段、管理通道與權限，再把工作交給底下不同後端的 agent 執行。凱撒和專職團隊就是在 OAB 上運作的羅馬團隊，各角色甚至使用不同模型，藉此分散盲點。</p>
+<p>這支羅馬團隊不是為了 OAB 新組的。它從今年 4 月就開始在 Discord 上運作，角色分工、派工方式與驗收習慣都已經磨合成熟；搬到 OAB 之後無縫接軌，同樣的團隊、同樣的流程，只是換了一個更適合調度的底層平台。工具可以換，組織不重來，這也是我一直強調的：先有組織設計，再選平台。</p>
+<p>如果說大 PM 是我的幕僚長、凱撒是指揮官，那 OAB 就是這支團隊的道路與驛站：命令從這裡傳遞，狀態從這裡回報，每個 agent 在自己的崗位上工作。想看羅馬團隊的完整編制與分工，可以接著讀<a href="../openab-roman-team/">《OpenAB 與羅馬團隊：我們如何打造多 Agent 開發組織》</a>。</p>
+<p>這套方法的重點不是 agent 有多聰明，而是調度方式讓一個人能真正管理一支團隊：交辦清楚、帳本完整、閘門確實、驗收有據。做到這四件事，團隊才能放心放大。</p>
+
+<footer>
+  <p><span class="jb">jb</span> 金霸趴趴走 · 一個人指揮一支 AI 開發團隊 · 2026-12-17</p>
+  <p class="small">本文記錄個人實作經驗，架構與角色名稱為自家系統設計；文中案例為真實執行紀錄，專案細節已簡化呈現。</p>
+</footer>
+
+</div>
+</body>
+</html>
