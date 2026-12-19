@@ -95,7 +95,7 @@
             <div class="kicker">Technology · Multi-agent systems</div>
             <h1>我只對一個人說話：一個人指揮一支 AI 開發團隊的方法</h1>
             <span class="subheading">個人地端開發用 jb-dev-workflow（金霸開發工作流），虛擬團隊用 Vulcan。我只交辦、只拍板；專職團隊在房間裡互相呼叫交辦，低風險任務由 rule 自動放行。</span>
-            <span class="meta">金霸研究編輯部 · 2026 年 12 月 17 日發佈 · 12 月 19 日更新 · 約 7 分鐘閱讀</span>
+            <span class="meta">金霸研究編輯部 · 2026 年 12 月 17 日發佈 · 12 月 19 日更新 · 約 5 分鐘閱讀</span>
           </div>
         </div>
       </div>
@@ -105,92 +105,56 @@
   <main class="container px-4 px-lg-5">
     <div class="row gx-4 gx-lg-5 justify-content-center">
       <article class="col-md-10 col-lg-9 col-xl-8 article-body">
-
-<p class="lead">Agent 越多，不代表產能越高。真正的問題通常是：每個人都要你親自下指令、每件事都要你自己追進度，最後你不是在用 AI 團隊，你是在當 AI 團隊的客服。</p>
-<p>所以我把指揮方式改成分層管理：我只對一位大 PM 說話，大 PM 派工給一位小 PM 指揮官，指揮官再調度底下的專職團隊。第一版文章寫到第一張任務跑通；兩天後我發現，真正的瓶頸換人了——變成我自己。每一張票都要我批准實作、批准合併，票量一放大，我就是整條流水線最慢的那一站。</p>
-<p>這一版更新，講的就是怎麼把我自己從瓶頸位置移開，又不放棄把關。</p>
-<figure class="text-center my-5"><img class="img-fluid rounded" src="vulcan-architecture.jpg" alt="Vulcan 平台架構圖：Switchboard 房間呼叫器橫貫各層，Vulcan 平台層含凱撒登記、規格註冊、policy rule、executor、gate 與稽核"><figcaption class="small text-muted mt-2">Vulcan 平台架構：左側房間是呼叫器，橫貫各層互相交辦；Vulcan 是 jb-dev-workflow（金霸開發工作流）規範衍伸的執行 harness。我只在改規則與例外時出現。</figcaption></figure>
-<h2>四層架構：底座是官方的，票務層是自建的</h2>
-<p>這套系統現在可以講清楚四層：</p>
-<p><strong>我本人與大 PM。</strong> 我只交辦、只拍板；大 PM Muse 掌握各專案、整理需求、派工、驗收、彙整結論。我面對的永遠是同一個窗口。</p>
-<p><strong>OAB 底座（官方）。</strong> 團隊跑在 OpenAB 上：它負責 agent 執行，官方的 OAB Sentinel 是呼叫層的政策哨崗，管 agent 對外呼叫過不過得了政策。這一層是官方生態，我不重造。</p>
-<p><strong>房間是呼叫器，不是階層。</strong> Switchboard 房間的本質是呼叫器式互相交辦：agent 在房間裡 mention 彼此，被呼叫者醒來接手，就像 Discord mention。大 PM 呼叫指揮官、指揮官呼叫專職 agent、執行者回報，都是同一種互相交辦，不是上下層單向派工。階層只存在於批准權限，不存在於通訊。</p>
-<p>既然有呼叫器，為什麼還需要 Vulcan？因為呼叫器解決「叫誰來」，解決不了「事情怎麼被批准、執行、驗收、留痕」：被呼叫者不在或忙碌時任務要排隊不能消失；mention 一句去做沒有範圍鎖定與核決檢查；哪類票不用等我批准需要 policy 判斷；合併前 CI、變更範圍與批准版本需要 gate 把關；誰批准、哪條 rule、合了什麼需要稽核帳本。實證就是一張票批准後卡在待實作沒人接手——只有呼叫、沒有執行編排。</p>
-<p><strong>Vulcan 平台層（自建）。</strong> 官方有執行、有通訊、有呼叫把關，但沒有票務層：一張任務怎麼登記、分級、寫規格、批准、領票實作、驗證、開 PR、合併、留稽核，官方不管。Vulcan 是我們原本的開發治理規範 jb-dev-workflow（金霸開發工作流）衍伸出來的執行 harness。jb-dev-workflow 定義分級、規格、批准與驗證規則，個人地端開發照規範做就夠了；但規則不會自己執行，虛擬團隊需要有人排隊、核決、領票、盯 CI、把關合併、寫稽核，Vulcan 就是補這一層的執行編排。平台化之後治理抽成 adapter，jb-dev 是第一個治理實作，不綁死；其他專案可用自己的分級與驗證指令接入同一套流程。名字取自羅馬的鍛造之神——票進佇列等鍛造，執行者領票把程式碼鍛出來。指揮官凱撒負責登記與分級，規格註冊一支指令建齊規格檔、審閱登記與批准設定，policy rule 決定哪些票可以自動放行，executor 領票實作，gate 把關合併，每一步寫稽核。</p>
-<p><strong>角色團隊與專案層。</strong> 角色與職能的定義與平台核心分開：需求驗收、指揮調度、工程開發、QA 測試、SRE 部署，各做自己那一段。專案是被服務的對象，透過 Git 平台抽象接入——目前 GitHub 已完成，GitLab 與 Bitbucket 是設計好的介面、尚未實作，照實講。不同專案預設共用同一個房間，靠專案欄位區分，不必一專案一房間。</p>
-<h2>瓶頸是我，所以批准要分級</h2>
-<p>第一版的閘門是兩道人工批准：批准實作、批准合併。安全，但每張票打斷我兩次。解法不是拿掉批准，是把批准分級：</p>
-<p><strong>自動放行。</strong> 低風險票由事先寫好的 rule 代替我批准。第一條試行 rule 的條件是：單模組等級、資安低風險、純重構、變更範圍逐檔列明且檔案數不超過上限（目前試行值十檔，可調），試行總量也設上限（目前十張，可調），用完自動停用等覆盤。符合的票自動批准實作，測試全綠、變更只動範圍內檔案，才經 gate 自動合併。</p>
-<p><strong>批次核准（設計原則）。</strong> 一般任務的規格累積起來，固定時間一次看完，不即時打斷；這層還在落實中。</p>
-<p><strong>即時核准。</strong> 只留真正不可逆的：跨模組、公開介面、部署、權限變更。這些才即時找我，而且帶完整摘要，不只給編號。</p>
-<p>關鍵是 rule 本身寫在版控裡：改 rule 要我批准，rule 之內的票不用。每次自動放行寫稽核，註明哪條 rule 放行、檢查結果、變更與測試；稽核寫不進去就不放行。任何檢查不通過、變更超出範圍、測試轉紅，自動停下升級給我，不硬闖。</p>
-<h2>gate：合併前的最後一站</h2>
-<p>自動合併最怕的是「合了什麼沒人知道」。所以設計上合併只走一個入口，叫 gate，平台內的自動合併已走這條路。每次合併前，gate 產生一份決策紀錄（信封）：任務與專案、PR 標題與作者、逐檔變更與是否在範圍內、CI 結論、當下規則版本、規格版本指紋、批准方式。符合 rule 就先寫稽核再合併；不符合就產人工批准卡，卡上帶齊摘要讓人知情決定，批准只綁當下那個程式版本（head），程式一改動舊批准就失效。</p>
-<p>這個知情批准的概念，刻意對齊官方 OAB Sentinel 的方向：官方管呼叫層、我們管票務層，兩層互補。官方的 GitHub 把關還在開發中，照實講；等它上線，設計上預留對接空間，差異收斂在 gate 這一層。順帶一提，我們的執行者原本也叫 sentinel，官方改名後我們主動改名 executor 避開撞名——生態裡名字要分得清楚。</p>
-<h2>實證：從人工兩次批准，到只批准規格</h2>
-<p>這套架構已經跑過四張真票、三類情境，範圍由小到大：</p>
-<ul>
-<li><strong>小改</strong>：單行註解修正，派工、排隊、執行、開 PR、我批准合併。暴露了完成回報未自動化的缺口，後來補上階段回報到房間。</li>
-<li><strong>單模組修正</strong>：補齊兩個語系的翻譯鍵並擴大一致性測試。規格先給我看、我確認後送出委派批准，執行者領票實作、跑完整驗證、開 PR，CI 綠了我批准合併。批准不能靠聊天訊息代傳，這條在實測中被驗證過：身分無法驗證的確認，不算確認。</li>
-<li><strong>policy 自動兩張</strong>：一張元件屬性改名、一張導覽圖示搬移進設定檔，範圍分別四檔與三檔。兩張都是我只批准規格，之後自動批准、實作、驗證、CI、gate 合併、稽核，全程沒有再打斷我。子票合併不關母票、變更只動範圍內檔案，驗收逐項核對過。</li>
-</ul>
-<p>過程中也踩到真 bug：自動批准的通知紀錄佔用了領票名額，票卡了六小時才被盯守排程發現。修復、補串連測試、重新部署後跑完。教訓寫進平台：通知紀錄不能佔執行名額，串連流程要有端到端測試，不能只測單元。</p>
-<h2>治理不變：先分級，再動工</h2>
-<p>任務分三級的原則沒變：小改直接改、單模組寫規格、跨模組完整規格加硬閘門。變的是批准方式隨風險分級，不是閘門消失。資安角度也一樣：只能用地端模型的企業，雲端大廠的手摸不到其私人網路；OAB 與相關協定採開源、底層模型可替換，大 PM 層仍有平台相依，就是為了讓組織不被單一平台綁死。各條路徑各有擁護者、會並存，不需要誰淘汰誰。</p>
-<h2>平台化：這不是一個專案的腳本</h2>
-<p>Vulcan 現在的定位是一個平台：建在 OAB 之上，設計目標是支援不同 Git 平台（目前 GitHub 已完成），角色定義與平台核心分開，目標是讓專案以一份設定接入——我們拿來驗證的專案只是測試對象之一。平台正私有抽成獨立 repo、尚未公開，未來以 MIT 授權貢獻給社群；在公開之前，先用第二個 Git 平台驗證抽象真的成立。這是進行式，不誇大成已完成。</p>
-
-<h2>用到的技術（更新）：以開源工具為主</h2>
-
-<p>這套架構刻意以開源工具和開放協定為主，理由很實際：工具可以換、平台可以搬，組織和流程不要被綁死。以下逐項說明實際用到的技術，以及各自的開源狀態，不把商業服務說成開源。</p>
-
+<p class="lead">Agent 越多，不代表產能越高。每個人都要你親自下指令、每件事都要你自己追進度，你就不是在用 AI 團隊，你是在當 AI 團隊的客服。</p>
+<p>所以我分層管理：我只對一位大 PM 說話。第一版寫到第一張任務跑通；兩天後瓶頸換人了，變成我自己——每一張票都要我批准實作、批准合併。這一版講怎麼把我從瓶頸位置移開，又不放棄把關。文不如表、表不如圖，這一版資訊靠對照表與四張圖，文字只串場與下結論。</p>
+<h2>我不在電腦前，團隊在家裡</h2>
+<p>團隊常駐在家裡的一台電腦上，跑著 OAB 與專職 agent；我人在外面，只對 Muse 說話。Muse 是對外唯一窗口，經 Switchboard 房間呼叫家裡的團隊：指揮官登記分級，執行者領票實作，合併閘門（gate）合併前把關，每一步留稽核。我交辦的是結果，不是操作步驟；只有改規則、例外、不可逆決定，才把摘要帶回來給我。</p>
+<h2>先看表：個人地端對虛擬團隊</h2>
 <div class="table-responsive"><table class="roster">
-  <tr><th>技術</th><th>在架構中的用途</th><th>開源狀態</th></tr>
-  <tr><td><strong>OAB（Open Agent Broker）</strong></td><td>Agent 調度平台：接收訊息、調度工作階段、管理通道與權限，把工作交給底下不同後端的 agent</td><td>開源，MIT 授權，Rust 實作</td></tr>
-  <tr><td><strong>ACP（Agent Client Protocol）</strong></td><td>OAB 與 coding agent 之間的溝通協定，讓不同 agent 後端用同一種介面接進來</td><td>開放協定，Apache 2.0</td></tr>
-  <tr><td><strong>MCP（Model Context Protocol）</strong></td><td>大 PM 連接訊息房間與外部工具的標準介面，派工與查詢都走 MCP 工具</td><td>開放標準，規格與 SDK 開源</td></tr>
-  <tr><td><strong>Switchboard 訊息房間</strong></td><td>自建的 agent 訊息房間：身分由系統標記、訊息可查、支援長輪詢等待回覆</td><td>自家實作，介面走 MCP</td></tr>
-  <tr><td><strong>Tailscale 與 WireGuard</strong></td><td>私有網路：大 PM 與 OAB 主機之間走加密私有連線，不對外開放管理埠</td><td>用戶端開源（BSD-3），協調服務為商業託管</td></tr>
-  <tr><td><strong>OAB Sentinel（官方）</strong></td><td>呼叫層政策哨崗，前身 auth-proxy，2026-12-16 改名；Discord 把關已上線，GitHub 把關開發中</td><td>開源，MIT</td></tr>
-<tr><td><strong>Vulcan（自建）</strong></td><td>票務治理平台層：佇列、註冊、核決、policy、gate、稽核</td><td>未來 MIT，目前未公開</td></tr>
-<tr><td><strong>GitHub</strong></td><td>任務帳本：issue、PR、CI 檢查與合併紀錄，大 PM 透過 API 驗收</td><td>商業平台，流程與 API 為業界標準</td></tr>
-  <tr><td><strong>Discord</strong></td><td>羅馬團隊 4 月起的原始運作平台，搬到 OAB 後流程無縫接軌</td><td>商業平台</td></tr>
-  <tr><td><strong>Muse</strong></td><td>大 PM 本人：個人 AI 助理，負責交辦、追蹤與驗收</td><td>商業服務</td></tr>
-  <tr><td><strong>Agent 後端模型</strong></td><td>羅馬團隊各角色使用不同後端（例如 Claude、Grok、Devin），分散盲點</td><td>商業模型，透過 ACP 介面接入</td></tr>
-  <tr><td><strong>jb-dev-workflow（金霸開發工作流）</strong></td><td>自家開發治理規範：任務分級、批准閘門、驗證腳本，寫在專案的 AGENTS.md</td><td>自家規範，隨專案版控</td></tr>
-  <tr><td><strong>Playwright</strong></td><td>專案的端到端（E2E）測試框架，驗證使用者流程</td><td>開源，Apache 2.0，Microsoft 維護</td></tr>
-  <tr><td><strong>GitHub Pages</strong></td><td>本站的靜態網站託管，文章就是純 HTML</td><td>商業平台免費託管</td></tr>
-</table></div>
-
-<p>案例專案本身的程式語言與建置工具與這套架構無關，換任何專案都能跑，所以不列入上表。</p>
-
-<p>選型原則只有一句：<strong>調度層與協定層用開源，模型層保持可替換</strong>。OAB、ACP、MCP 都是開放的，換模型不用換組織；哪天某個後端不好用了，換掉那個角色的後端就好，流程完全不受影響。</p>
-
-
+<thead><tr><th>面向</th><th>個人地端：jb-dev-workflow（金霸開發工作流）</th><th>虛擬團隊：Vulcan</th></tr></thead>
+<tbody>
+<tr><td><strong>適用情境</strong></td><td>自己或單一 agent 在本機開發</td><td>多個 agent 分工、常駐待命</td></tr>
+<tr><td><strong>誰執行</strong></td><td>人或單一 agent 照規範做</td><td>專職團隊領票分工，大 PM 驗收</td></tr>
+<tr><td><strong>批准方式</strong></td><td>人逐項確認</td><td>批准分級，低風險 rule 自動放行</td></tr>
+<tr><td><strong>通訊</strong></td><td>直接下指令</td><td>Switchboard 呼叫器互相 mention</td></tr>
+<tr><td><strong>留痕</strong></td><td>commit 與文件</td><td>佇列、決策信封、稽核、Git 帳本</td></tr>
+<tr><td><strong>擴充</strong></td><td>加規範、加工具</td><td>加角色、加機器、換模型、接新專案</td></tr>
+</tbody></table></div>
+<div class="callout"><p>一句話：規範解決「怎麼做才對」，執行編排層（harness）解決「團隊怎麼自動照規範跑」。個人地端開發用 jb-dev-workflow（金霸開發工作流），虛擬團隊用 Vulcan。</p></div>
+<figure class="text-center my-5"><img class="img-fluid rounded" src="vulcan-architecture.jpg" alt="Vulcan 平台架構圖：Switchboard 房間呼叫器橫貫各層，Vulcan 平台層含凱撒登記、規格註冊、policy rule、executor、gate 與稽核"><figcaption class="small text-muted mt-2">圖一：整體架構。左側房間是呼叫器，橫貫各層互相交辦；Vulcan 是 jb-dev-workflow（金霸開發工作流）規範衍伸的執行 harness。</figcaption></figure>
+<h2>四層架構（房間橫貫各層，不是第五層）</h2>
+<p><strong>我本人與大 PM。</strong> 我只交辦、只拍板；大 PM Muse 掌握專案、整理需求、派工、驗收。</p>
+<p><strong>OAB 底座（官方）。</strong> OpenAB 負責 agent 執行，OAB Sentinel 是呼叫層政策哨崗。這層是官方生態，不重造。</p>
+<p><strong>房間是呼叫器，不是階層。</strong> agent 在房間 mention 彼此，被呼叫者醒來接手，像 Discord mention。階層只在批准權限，不在通訊。有呼叫器為什麼還需要 Vulcan？呼叫器解決「叫誰來」，解決不了排隊、範圍鎖定、核決、policy 判斷、gate 把關與稽核。實證：一張票批准後卡在待實作沒人接手——只有呼叫、沒有執行編排。</p>
+<p><strong>Vulcan 平台層（自建）。</strong> 官方沒有票務層，Vulcan 補上：凱撒登記分級、規格註冊、事先批准的放行規則（policy rule）放行、執行者（executor）領票、gate 合併、稽核。治理抽成轉接層（adapter），jb-dev 是第一個治理實作，不綁死。</p>
+<p><strong>角色團隊與專案層。</strong> 角色定義與平台核心分開；專案以設定接入，GitHub 已完成，GitLab 與 Bitbucket 介面設計好、尚未實作，照實講。多專案共用同一房間，專案欄位區分。</p>
+<h2>一張票怎麼跑完</h2>
+<figure class="text-center my-5"><img class="img-fluid rounded" src="ticket-journey.jpg" alt="一張票的旅程：交辦、登記、規格註冊、policy 放行、實作、自動檢查、gate 合併、稽核"><figcaption class="small text-muted mt-2">圖二：一張票的旅程。符合已批准試行規則的票，我只批准規格，之後可自動放行、實作、自動檢查、合併與留稽核；例外才停下升級。</figcaption></figure>
+<p>實證四張真票：小改註解、單模組翻譯補齊、policy 自動兩張（元件屬性改名、導覽圖示搬移）。後兩張我只批准規格，全程沒有再打斷我。過程中踩到真 bug：通知紀錄佔領票名額，票卡六小時；修復並補串連測試。教訓：通知不能佔執行名額，串連流程要有端到端測試。</p>
+<h2>批准分級</h2>
+<figure class="text-center my-5"><img class="img-fluid rounded" src="approval-tiers.jpg" alt="批准分級：自動放行、批次核准、即時核准，我只出現在改規則與例外"><figcaption class="small text-muted mt-2">圖三：批准分級。自動放行、批次核准（落實中）、即時核准三級；低風險票我只出現在改規則與例外。</figcaption></figure>
+<p>關鍵：rule 寫在版控裡，改 rule 要我批准，rule 之內的票不用。試行條件與上限都是可調參數，用完自動停用等覆盤。每次放行寫稽核，寫不進去就不放行；檢查不通過、變更超範圍、CI 轉紅，停下升級，不硬闖。</p>
+<p>gate 是合併唯一入口：決策信封記標題、作者、逐檔變更、CI 結論、規則版本與規格指紋；不符合 rule 產人工批准卡，批准只綁當下程式版本，改動即失效。知情批准概念對齊官方 OAB Sentinel：官方管呼叫層，我們管票務層。官方 GitHub 把關開發中，照實講；執行者已改名 executor 避撞名。</p>
+<h2>團隊不綁一台電腦，也不綁一個模型</h2>
+<figure class="text-center my-5"><img class="img-fluid rounded" src="cross-machine.jpg" alt="跨電腦跨模型組合：指揮、開發、審查 QA 分散不同機器與模型，呼叫器交辦，Vulcan 治理不變"><figcaption class="small text-muted mt-2">圖四：跨電腦跨模型。指揮、開發、審查 QA 可分散不同機器與模型，呼叫器交辦，Vulcan 治理不變。這是架構能力，不宣稱目前已多機分散運行。</figcaption></figure>
+<p>架構上可以依機器與模型適合程度派工；未來換模型、加機器、調整分工，不用推翻流程。資安角度相同：地端模型的私人網路，雲端大廠摸不到；開源底座加可替換模型，組織不被單一平台綁死。各路徑並存，不需要誰淘汰誰。</p>
+<h2>平台化與技術</h2>
+<p>Vulcan 定位是平台：base 在 OAB 之上，目標是支援不同 Git 平台，目前只有 GitHub 已完成，角色定義與核心分開，驗證專案只是測試對象之一。平台正拆分為獨立 repo，目前尚未公開；未來計畫以 MIT 貢獻社群；公開前先用第二個 Git 平台驗證抽象。</p>
+<h2>結尾</h2>
+<p>團隊跑順了，瓶頸會變成你自己。解法是把批准寫成規則、合併做成 gate、稽核做成寫不進去就不放行。個人地端開發用 jb-dev-workflow（金霸開發工作流），虛擬團隊用 Vulcan：呼叫器負責喚醒交辦，harness 負責批准、執行、把關、留痕。交辦清楚、帳本完整、閘門確實、驗收有據，人就不用當客服。</p>
+<p>——金霸觀察</p>
 <section class="sources" aria-labelledby="sources-title">
 <div class="section-label">Sources</div>
 <h2 id="sources-title">來源與說明</h2>
-
 <ul>
-  <li><a href="https://github.com/openabdev/openab">OpenAB 官方專案（openabdev/openab）</a>：平台定位、MIT 授權、支援的聊天平台與 agent 後端。</li>
-  <li><a href="https://github.com/openabdev/openab-sentinel">OAB Sentinel 官方專案（openabdev/openab-sentinel）</a>：呼叫層政策哨崗，前身 auth-proxy，Discord 把關已上線、GitHub 把關開發中。</li>
-  <li><a href="https://openab.dev/">OpenAB 官方網站</a>：開源社群與產品線說明。</li>
-  <li><a href="https://agentic-ai.readthedocs.io/en/latest/Standards/agent-client-protocol/">Agent Client Protocol（ACP）說明</a>：開放協定、JSON-RPC 傳輸、Apache 2.0 授權。</li>
-  <li><a href="https://wiki.openlakehouse.io/wiki/Model_Context_Protocol">Model Context Protocol（MCP）說明</a>：開放標準的由來、治理與授權狀態。</li>
-  <li><a href="https://github.com/microsoft/playwright">Playwright 官方專案</a>：E2E 測試框架，Apache 2.0。</li>
-  <li><a href="../openab-roman-team/">《OpenAB 與羅馬團隊：我們如何打造多 Agent 開發組織》</a>：羅馬團隊編制、角色後端與眾議院設計。</li>
+<li><a href="https://github.com/openabdev/openab">OpenAB 官方專案（openabdev/openab）</a>：平台定位與授權。</li>
+<li><a href="https://github.com/openabdev/openab-sentinel">OAB Sentinel 官方專案（openabdev/openab-sentinel）</a>：呼叫層政策哨崗，前身 auth-proxy，Discord 把關已上線、GitHub 把關開發中。</li>
+<li><a href="https://openab.dev/">OpenAB 官方網站</a>：開源社群與產品線說明。</li>
+<li><a href="../openab-roman-team/">《OpenAB 與羅馬團隊：我們如何打造多 Agent 開發組織》</a>：羅馬團隊編制與分工。</li>
 </ul>
-<p class="small text-muted">技術狀態查證於 2026-12-19；開源授權與專案現況以各官方專案頁面為準。</p>
-
-<h2>最後，介紹一下底層的 OAB</h2>
-
-<p>這支團隊跑在 <strong>OAB（Open Agent Broker）</strong> 上。OAB 不是一個 AI 模型，而是一個 agent 調度平台：它負責接收訊息、調度工作階段、管理通道與權限，再把工作交給底下不同後端的 agent 執行。凱撒和專職團隊就是在 OAB 上運作的羅馬團隊，各角色甚至使用不同模型，藉此分散盲點。</p>
-<p>這支羅馬團隊不是為了 OAB 新組的。它從今年 4 月就開始在 Discord 上運作，角色分工、派工方式與驗收習慣都已經磨合成熟；搬到 OAB 之後無縫接軌，同樣的團隊、同樣的流程，只是換了一個更適合調度的底層平台。工具可以換，組織不重來，這也是我一直強調的：先有組織設計，再選平台。</p>
-<p>如果說大 PM 是我的幕僚長、凱撒是指揮官，那 OAB 就是這支團隊的道路與驛站：命令從這裡傳遞，狀態從這裡回報，每個 agent 在自己的崗位上工作。想看羅馬團隊的完整編制與分工，可以接著讀<a href="../openab-roman-team/">《OpenAB 與羅馬團隊：我們如何打造多 Agent 開發組織》</a>。</p>
-<p>這套方法的重點不是 agent 有多聰明，而是調度方式讓一個人能真正管理一支團隊：交辦清楚、帳本完整、閘門確實、驗收有據。做到這四件事，團隊才能放心放大。</p>
-<p class="small text-muted">本文記錄個人實作經驗，架構與角色名稱為自家系統設計；文中案例為真實執行紀錄，專案細節已簡化呈現，公開版已省略內部位址、憑證與部署敏感資訊。本文由 AI 協助資料整理與排版，發布前經金霸確認。</p>
+<p class="small text-muted">來源查證於 2026-12-19。案例為真實執行紀錄，專案細節已簡化；公開版已省略內部位址、憑證與部署敏感資訊。本文由 AI 協助整理，發布前經金霸確認。</p>
 </section>
-      </article>
+</article>
     </div>
   </main>
 
