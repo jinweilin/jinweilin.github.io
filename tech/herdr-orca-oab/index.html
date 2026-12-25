@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Herdr、Orca、OAB 我都留著：終端長駐、全包工作台、聊天派工｜金霸觀察</title>
+  <meta name="description" content="Herdr 終端長駐、Orca 全包工作台、OAB 聊天派工，三個不用三選一。差別不在誰比較強，而在你站在哪裡指揮 agent、session 住在哪裡、以及你把多少權限交出去。">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#15372e">
+  <link rel="canonical" href="https://jinweilin.github.io/tech/herdr-orca-oab/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Herdr、Orca、OAB 我都留著：終端長駐、全包工作台、聊天派工">
+  <meta property="og:description" content="Herdr 終端長駐、Orca 全包工作台、OAB 聊天派工，三個不用三選一。差別不在誰比較強，而在你站在哪裡指揮 agent、session 住在哪裡、以及你把多少權限交出去。">
+  <meta property="og:url" content="https://jinweilin.github.io/tech/herdr-orca-oab/">
+  <meta property="og:image" content="https://jinweilin.github.io/tech/herdr-orca-oab/cover.jpg">
+  <meta property="og:image:width" content="2288">
+  <meta property="og:image:height" content="1278">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Herdr、Orca、OAB 我都留著：終端長駐、全包工作台、聊天派工">
+  <meta name="twitter:description" content="Herdr 終端長駐、Orca 全包工作台、OAB 聊天派工，三個不用三選一。差別不在誰比較強，而在你站在哪裡指揮 agent、session 住在哪裡、以及你把多少權限交出去。">
+  <meta name="twitter:image" content="https://jinweilin.github.io/tech/herdr-orca-oab/cover.jpg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0EY36MHX33"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0EY36MHX33');
+  </script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Herdr、Orca、OAB 我都留著：終端長駐、全包工作台、聊天派工", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "金霸"}, "publisher": {"@type": "Organization", "name": "金霸觀察"}, "inLanguage": "zh-Hant", "mainEntityOfPage": "https://jinweilin.github.io/tech/herdr-orca-oab/", "image": "https://jinweilin.github.io/tech/herdr-orca-oab/cover.jpg"}</script>
+  <link href="../../assets/css/clean-blog.css" rel="stylesheet">
+  <link href="../../assets/css/jinba.css" rel="stylesheet">
+  <style>
+    header.masthead.article-hero { margin-bottom: 4rem; }
+    header.masthead.article-hero .post-heading { padding: 10rem 0 7rem; }
+    header.masthead.article-hero .post-heading h1 { max-width: 920px; font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.06; letter-spacing: -.045em; }
+    header.masthead.article-hero .post-heading .subheading { max-width: 760px; margin-top: 1.4rem; color: rgba(255,255,255,.84); font-size: clamp(1.05rem, 2.4vw, 1.4rem); line-height: 1.65; }
+    .article-body { color: #26302c; font-size: 1.08rem; line-height: 1.95; }
+    .article-body h2 { margin: 4rem 0 1.4rem; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.025em; }
+    .article-body h3 { margin-top: 2rem; font-size: 1.35rem; }
+    .article-body a { color: #1d6653; text-underline-offset: 3px; }
+    .lead { color: #45514c; font-size: 1.25rem; line-height: 1.85; }
+    .architecture { margin: 2.5rem 0; padding: 2rem; border-radius: 1rem; color: #f8faf9; background: #15372e; box-shadow: 0 20px 55px rgba(21,55,46,.18); }
+    .architecture-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .8rem; align-items: center; text-align: center; }
+    .architecture-box { padding: 1.1rem .8rem; border: 1px solid rgba(255,255,255,.24); border-radius: .7rem; background: rgba(255,255,255,.07); }
+    .architecture-box strong { display: block; color: #e8cd94; font-size: .78rem; letter-spacing: .11em; }
+    .architecture-arrow { color: #d9b96f; font-size: 1.5rem; }
+    .workflow { margin: 2.5rem 0; padding: 0; list-style: none; counter-reset: flow; }
+    .workflow li { position: relative; margin: 0; padding: 1.2rem 1.2rem 1.2rem 4.3rem; border: 1px solid #dcd8cc; border-bottom: 0; background: rgba(255,255,255,.48); }
+    .workflow li:first-child { border-radius: .8rem .8rem 0 0; }
+    .workflow li:last-child { border-bottom: 1px solid #dcd8cc; border-radius: 0 0 .8rem .8rem; }
+    .workflow li::before { counter-increment: flow; content: counter(flow, decimal-leading-zero); position: absolute; left: 1.2rem; top: 1.25rem; color: #a67724; font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
+    .workflow strong { display: block; font-family: Georgia, "Noto Serif TC", serif; font-size: 1.2rem; }
+    .roster { width: 100%; margin: 2rem 0; border-collapse: collapse; font-size: .96rem; }
+    .roster th, .roster td { padding: 1rem .8rem; border-bottom: 1px solid #dcd8cc; text-align: left; vertical-align: top; }
+    .roster th { color: #52615b; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .callout { margin: 3rem 0; padding: 1.7rem 1.8rem; border-left: 4px solid #c79b45; background: #ece8dc; }
+    .callout p { margin: 0; }
+    .sources { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #dcd8cc; }
+    .sources li { margin-bottom: .75rem; }
+    @media (max-width: 767px) {
+      header.masthead.article-hero .post-heading { padding: 8rem 0 5rem; }
+      .architecture-row { grid-template-columns: 1fr; }
+      .architecture-arrow { transform: rotate(90deg); }
+      .roster thead { display: none; }
+      .roster, .roster tbody, .roster tr, .roster td { display: block; }
+      .roster tr { padding: .8rem 0; border-bottom: 1px solid #dcd8cc; }
+      .roster td { padding: .25rem 0; border: 0; }
+    }
+  
+    .article-cover, .article-figure { margin: 2.5rem 0; }
+    .article-cover img, .article-figure img { width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 20px 55px rgba(21,55,46,.18); }
+    .article-cover figcaption, .article-figure figcaption { margin-top: .8rem; color: #5b6a63; font-size: .92rem; line-height: 1.7; }
+    .roster.compare { font-size: .9rem; }
+    .roster.compare td:first-child { white-space: nowrap; }
+    .signoff { margin-top: 3rem; font-family: Georgia, "Noto Serif TC", serif; }
+    @media (max-width: 767px) { .roster.compare td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light" id="mainNav" aria-label="主要導覽">
+    <div class="container px-4 px-lg-5">
+      <a class="navbar-brand" href="../../">金霸觀察</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="展開導覽">選單</button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto py-4 py-lg-0">
+          <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#topics">主題分類</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../#latest">最新文章</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../../portfolio.html">創作作品</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="masthead article-hero">
+    <div class="container position-relative px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-11 col-lg-10 col-xl-9">
+          <div class="post-heading">
+            <div class="kicker">Technology · Multi-agent systems</div>
+            <h1>Herdr、Orca、OAB 我都留著：終端長駐、全包工作台、聊天派工</h1>
+            <span class="subheading">Herdr 終端長駐、Orca 全包工作台、OAB 聊天派工，三個不用三選一。差別不在誰比較強，而在你站在哪裡指揮 agent、session 住在哪裡、以及你把多少權限交出去。</span>
+            <span class="meta">金霸 · 2026 年 12 月 26 日 · 約 13 分鐘閱讀</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <article class="col-md-10 col-lg-9 col-xl-8 article-body">
+        <figure class="article-cover"><img src="cover.jpg" alt="三扇門：終端、工作台、聊天室" width="2288" height="1278" loading="eager" fetchpriority="high"><figcaption></figcaption></figure>
+        <p class="lead">結論先講：這三個不用三選一，目前的分工是 Herdr 保住終端 session、Orca 全包工作台（還在磨合）、OAB 連起跨機器多 bot 協作。差別不在誰比較強，而在你站在哪裡指揮 agent、session 住在哪裡、以及你把多少權限交出去。</p>
+        <p>先分派別，因為這決定你每天怎麼工作。<strong>Terminal CLI 派</strong>：人坐在終端前，看著 agent 在 pane 裡跑，隨時介入，Herdr 是這一派的代表，Orca 的底層也是 CLI agent，只是外面包了桌面工作台。<strong>Chat 對話分派派</strong>：人不在終端前，在聊天室用對話派工、收回報，OAB 是這一派，Orca 的 Bot 被 Slack、GitHub 等外部訊息觸發時也跨進這一派。你是哪一派，答案通常就出來了；兩派都要，就是並存的理由。</p>
+        <figure class="article-figure"><img src="two-factions.jpg" alt="兩派：坐終端前盯著，還是聊天室派工" width="2288" height="1288" loading="lazy"><figcaption></figcaption></figure>
+        <p>三個我都有在用：OAB 有指揮官 bot 在房間派工、底下多個專職 agent 跑真實專案；Herdr 日常多 pane 開發；Orca 還在磨合。三個實際放在一起用，位置反而很清楚。</p>
+        <p>先講我歸納的共同問題——這是我的使用視角，不是三家官方定位的交集：<strong>一個人同時指揮多個 agent，工作不要互相踩、不要斷掉、不要失控。</strong>國外個人評論把痛點講得很白：多個 agent 共用同一個 repo 會互踩檔案與 git 狀態，散落在不同終端視窗又讓人不斷切換脈絡（來源見文末；第三方評測目前集中在 Orca，Herdr 與 OAB 的第三方聲音較少，這本身也是成熟度訊號）。</p>
+        <p>痛點拆開看是三個，各有一套主攻，但主攻不是專屬。<strong>怕斷</strong>：SSH 斷線、筆電睡著，長任務跟著死，Herdr 主攻，session 住在背景 server；Orca 有遠端 server 與 cloud VM 也能不斷，但要先把執行環境搬過去。<strong>怕踩</strong>：多個 agent 同改一個 repo 互相覆寫、改動沒審就合併，Orca 主攻，一任務一 worktree 加審查閉環；Herdr 的 CLI 也有 worktree 建立與管理，預設路徑在 ~/.herdr/worktrees、刪除不刪分支，審查流程要自己接。<strong>怕指揮不過來</strong>：任務要分給不同專長的 bot、還跨機器，OAB 主攻，聊天室 mention 派工、bot 互相交辦；Orca Bot 也能被外部訊息觸發派工，差別在執行以宿主機為中心、跨機器團隊協作不是它的主場。</p>
+        <p>安全性三家設計哲學不同，這是比較的重點。Herdr 是<strong>本地信任區</strong>：socket 是本機 Unix socket，誰能連上 socket 誰就能指揮 pane，pane 之間互相下 prompt 本身就是一條注入通道；同機同帳號就是同一信任區，它不另外做權限分級，agent CLI 自己的 approval 與 sandbox 設定才是邊界，主機帳號被盜等於全部 pane 被盜。加分項也講：pane 畫面歷史官方預設關閉，因為輸出可能含 token 與機密，要自己開才存。Orca 是<strong>產品內權限分級</strong>：Bot 有 Full access 與 Ask for approval 兩檔，官方明載預設 Full access、會讀外部內容的 bot 應改 Ask；但 worktree 是 git 的沙箱不是作業系統的沙箱，國外個人實測指出 Orca 預填 skip-permissions 類旗標，該狀態下 agent 仍讀得到 SSH 金鑰與環境變數（來源見文末）；全包的另一面是攻擊面也全包，功能擴張快過審查負荷也是國外評論的質疑。Orca 帳號被盜，等於 Bot 與遠端主機一起被盜。OAB 是<strong>入口白名單加顯式旗標</strong>：allowed_channels、allowed_users、trusted_bot_ids 控制誰能派工，全放行必須用 allow_all 顯式開啟，不會因為名單留空就默默開放；switchboard 那層 per-caller allowlist 是 deny by default，octobroker 讓 agent 不持有 GitHub 憑證、只拿短效 repo 範圍 token。bot 互聊有兩層回合上限：軟上限 max_bot_turns 預設 100（無人介入的 bot 訊息總數，到了警告一次並停止，人一回覆就重置），硬上限 1000 不可調。防的是無限乒乓不是成本，100 回合的 token 一樣要付，依任務調低。Helm 部署可啟用 seccomp、唯讀根檔案系統與 NetworkPolicy（非預設，Herdr 與 Orca 同樣可用容器與系統設定加固）；但聊天平台帳號本身就是鑰匙，帳號被盜等於派工權被盜；三套都一樣，工具給入口與場地，治理規範要自己設計再融入。</p>
+        <div class="callout"><p>一句話：Herdr 把邊界畫在機器上，Orca 畫在 Bot 權限上，OAB 畫在派工入口上。選哪套，先問你的威脅從哪裡來。</p></div>
+        <div class="table-responsive"><table class="roster compare"><thead><tr><th>面向</th><th>Herdr</th><th>Orca</th><th>OAB／OpenAB</th></tr></thead><tbody>
+<tr><td><strong>本質</strong></td><td>終端多工器，讓既有 coding agent 在 pane 裡持續運行，不取代 agent 本身</td><td>桌面開發工作台，worktree、Bot、瀏覽器、遠端全包，審查閉環是其中一環</td><td>ACP broker，把聊天平台、coding CLI 與多個 bot 連成可互相交辦的協作層</td></tr>
+<tr><td><strong>你主要站在哪</strong></td><td>主要在終端前看各 pane 並介入</td><td>主要在桌面 app 分配任務與審查，另有手機 companion 通知與回覆</td><td>主要在 Discord、Slack 等聊天房間以 mention 派工，也可用 OpenAB Connect 終端直接接手</td></tr>
+<tr><td><strong>session 住哪</strong></td><td>預設住該機背景 server，斷開 SSH 工作繼續；機器重啟後靠版面快照還原形狀，agent session 只還原有官方整合回報參照的 agent，不支援的回來是空 shell，執行中的程序與任務進度本身不會存活</td><td>預設住宿主機；加 Remote Orca Server、SSH host 或 cloud VM 後可住遠端，筆電睡了繼續跑</td><td>入口在聊天房間，執行分散在各 agent 所在主機，經官方 switchboard（openab-sb）連接：電腦主動向外撥接、不開 inbound，per-caller allowlist 預設拒絕；OpenAB 本體是聊天入口到本機 agent 的橋，跨機器靠官方周邊拼起來；單一主機掛掉，該主機上的 agent 就停</td></tr>
+<tr><td><strong>隔離方式</strong></td><td>pane 分隔畫面與工作脈絡，不隔離作業系統權限</td><td>coding 任務用獨立 git worktree 與分支，隔離檔案改動與合併範圍</td><td>房間與 allowlist 隔離派工入口（per-caller allowlist 是 openab-sb 官方功能，deny by default），執行端權限仍看各宿主設定</td></tr>
+<tr><td><strong>狀態可見性</strong></td><td>pane 標示 working、blocked、done、idle、unknown 五種狀態；限制是畫面偵測會誤判，假 idle（認不得的對話框顯示 idle）比假 blocked 危險，會讓人以為做完了</td><td>以任務、分支與 diff 呈現進度；限制是狀態點只說忙不忙，不說做得對不對</td><td>以房間訊息與 bot 回報呈現進度；限制是 bot 自我回報可能報喜不報憂，正式帳本要另外建</td></tr>
+<tr><td><strong>派工方式</strong></td><td>傳輸層的 bot-to-bot 成立、治理層要自建：pane 裡的 agent 經 herdr CLI 對其他 pane 的 agent 下 prompt、等狀態、讀輸出（agent prompt／wait／read），panel-to-panel 溝通沒問題；身分、記憶與派工治理 Herdr 不給，要自己用檔案與流程補</td><td>可以派工：指派任務給有名字與 Markdown 記憶的 Bot，可由 Slack、Linear、GitHub、Gmail 或排程觸發，coordinator 也能啟動 worker agent 在獨立 worktree 做事並回報；orchestration 為實驗功能，執行以宿主機為中心</td><td>人與 bot 在房間以 mention 交辦，支援 bot-to-bot 協作；跨機器派工經官方 switchboard（openab-sb），派工入口本身就是聊天室</td></tr>
+<tr><td><strong>資安邊界</strong></td><td>不是 sandbox，不縮小權限；實際權限取決於 agent CLI 設定與作業系統帳號，同一 session 視為同一信任區</td><td>官方文件明載新 bot 預設 Full access，會讀外部內容的 bot 應改 Ask for approval；外部觸發的轉送路徑依我的部署經 Orca Cloud（個人設定，非產品唯一路徑）</td><td>官方 openab-sb 不開 inbound、per-caller allowlist deny by default；broker 本體全放行須 allow_all 顯式開啟；聊天平台帳號被盜等於派工權被盜</td></tr>
+<tr><td><strong>技術難度</strong></td><td>低：Rust 單一執行檔，難的是終端操作習慣與 agent CLI 本身，維運低，但整合版本與狀態偵測規則要跟著 agent CLI 更新</td><td>中：安裝桌面 app 即可，難在工作模型學習曲線、Bot 權限與遠端 server 設定，升級頻繁要跟</td><td>最低路徑中、我的路徑高：單機執行檔加 bot token 就能跑；我用主機加官方 switchboard 部署，維運與治理都自己扛，難度高是我的選擇</td></tr>
+<tr><td><strong>身分與記憶</strong></td><td>無 Soul／Memory 層：只保存版面、pane 與 session 參照，agent 的人格與記憶屬於 agent CLI 本身</td><td>Bot 有名字與用途，Soul 與 Memory 是 SOUL.md、MEMORY.md，產品內建慣例與範本</td><td>broker 本身不定義人格；與 Herdr 一樣最後都是 Markdown 檔案承載，差別只在要自己約定檔案與載入方式</td></tr>
+<tr><td><strong>適合誰</strong></td><td>已有慣用 agent、重視遠端長駐與輕量終端控制的人</td><td>日常多任務開發、重視 diff 審查與批准節奏的個人或小團隊</td><td>需要多 bot 分工、跨機器派工，且願意投入維運與治理的人或團隊</td></tr>
+</tbody></table></div>
+        <figure class="article-figure"><img src="three-roles.jpg" alt="三個角色：終端長駐、全包工作台、聊天派工" width="2320" height="1288" loading="lazy"><figcaption></figcaption></figure>
+        <h2>三點資安提醒，比功能表更重要</h2>
+        <p>第一，隔離不等於沙箱。Herdr 的 pane、Orca 的 worktree、OAB 的房間，隔離的對象完全不同：畫面、檔案改動、派工入口。問 agent 用誰的身分執行、誰可以派工、誰批准合併，比問「有沒有隔離」準確。</p>
+        <p>第二，權限預設要自己收。Orca 官方文件警告 bot 預設 Full access，模型可能被外部惡意內容誘導操作，能被他人詢問或會讀郵件、issue 的 bot 應改成 Ask for approval。Herdr 不另外建立權限邊界，agent CLI 自己的 approval 與 sandbox 設定才是關鍵。</p>
+        <p>第三，成熟度三邊用同一組指標：版號、官方標示、文件一致性。Herdr stable 約 0.9.5，授權 2026 年中才從 AGPL 改 Apache-2.0；Orca 官方文件把 orchestration 標為實驗功能；OAB 本體最新 0.11.0，OAB 是生態系不是單一工具：openabdev 組織下 13 個 repo，switchboard（openab-sb）、studio（多 fleet 控制）、octobroker（GitHub 短效 token 代理，agent 不持有憑證）、openab-pty（沙箱終端）、shepherd、computer、sentinel 等周邊都在快速演進，成熟度要分件看，不能只看 broker 版號。我把 Orca 遠端 server 裝在自家常駐主機經私人網路連回，體感有延遲，這是個人環境的單次感受，不是普遍結論。</p>
+        <p>第一手感受補一句：Orca 把 worktree、Bot、瀏覽器、遠端包在同一個 app，功能面最寬，寬到剛開始反而不知道怎麼下手——專案、worktree、Bot、orchestration 一層一層疊上去。我的用法是先只用專案加 worktree 加 diff 審查，Bot 第二層再碰，orchestration 最後。Herdr 的入口是熟悉的終端，OAB 的入口是熟悉的聊天室，Orca 的入口則要先學它自己的工作模型。</p>
+        <p>我的分工還在試：目前把日常開發與批准審查搬過去試，遠端長駐留給 Herdr，團隊分工與跨機器派工交給 OAB。用滿一陣子再回來修這篇。最後講最重要的一件事：不管選哪一套，都要有自己的設計規範，再把規範融入工具裡，才能駕馭 agent。我自己的規範是 GitHub issue 當帳本、PR 合併需人批准、規格先定版再派工——那是我的治理設計，不是任何一套工具的內建保證。工具給的是場地，規範才是打法。若覺得太難不知怎麼開始，就把你的問題丟給你正在用的 AI 工具吧，先讓它幫你把規範寫出來。</p>
+        <p>並存有代價，先講清楚：三套都免費開源，但模型訂閱、主機、token 與審查時間都是帳單，更新、權限、帳號、攻擊面全部乘三。國外個人實測也指出並行省下的時間遠不如算術、帳號層最貴。只留一套的退場條件很簡單：三套都能跨機器，差別不在能不能，而在跨機器之後誰來協調、狀態放哪、信任邊界怎麼畫；選一套就好的人，先看自己主要站在終端、桌面還是聊天室。選哪個，先看你的痛點，不要先看功能表。</p>
+        <p class="signoff">——金霸觀察</p>
+        <p class="small text-muted">事實查證至 2026-12-26。專案：herdrdev/herdr（Apache-2.0）、stablyai/orca（MIT）、openabdev/openab（MIT），三者都在快速演進，功能與預設可能改變。</p>
+
+        <section class="sources" aria-labelledby="sources-title">
+          <div class="section-label">Sources</div>
+          <h2 id="sources-title">來源與說明</h2>
+          <ol>
+            <li>Herdr CLI 與 socket API（agent prompt／wait／read、pane 讀寫）：<a href="https://herdr.dev/tui/docs/socket-api/">https://herdr.dev/tui/docs/socket-api/</a></li>
+            <li>Orca 官方功能與 Bot 權限：<a href="https://orca.dev/">https://orca.dev/</a> ；diff 標註閉環：<a href="https://orca.dev/docs/review/annotate-ai-diff">https://orca.dev/docs/review/annotate-ai-diff</a></li>
+            <li>OpenAB 官方組織與生態系（13 個 repo）：<a href="https://github.com/orgs/openabdev/repositories">https://github.com/orgs/openabdev/repositories</a> ；本體最新版次：<a href="https://github.com/openabdev/openab/releases">https://github.com/openabdev/openab/releases</a> ；openab-sb switchboard：<a href="https://github.com/openabdev/openab-sb">https://github.com/openabdev/openab-sb</a> ；OpenAB Connect 終端信任光譜：<a href="https://connect.openab.dev/notes/terminal-trust-spectrum/">https://connect.openab.dev/notes/terminal-trust-spectrum/</a></li>
+            <li>openab-pty 狀態（官方 README Status 一節）：<a href="https://github.com/openabdev/openab-pty">https://github.com/openabdev/openab-pty</a></li>
+            <li>國外個人實測（Herdr 五種狀態與偵測限制）：Beekeeper Lab <a href="https://beekeeper-lab.com/blog/herdr-agent-multiplexer/">https://beekeeper-lab.com/blog/herdr-agent-multiplexer/</a> ；Herdr vs tmux <a href="https://sabado.dev/blog/herdr-tmux-agents/">https://sabado.dev/blog/herdr-tmux-agents/</a></li>
+            <li>第三方部署指南（OAB allowlist 鎖定設定）：Conductor-Desktop <a href="https://docs.conductor-mcp.io/guides/remote-control/">https://docs.conductor-mcp.io/guides/remote-control/</a></li>
+            <li>國外個人評論（痛點：多 agent 共用 repo 互踩與脈絡切換）：Indie Machine《Orca Review》<a href="https://indie-machine.com/posts/orca-agentic-ide-parallel-worktrees-review">https://indie-machine.com/posts/orca-agentic-ide-parallel-worktrees-review</a></li>
+            <li>國外個人實測（Orca 1.4.304，worktree 是 git 沙箱不是作業系統沙箱、skip-permissions 預填風險）：FeedsMonitor《Orca worktree isolation in practice》<a href="https://feedsmonitor.com/article/orca-worktree-isolation-in-practice-file-boundaries-merge-conflicts-1db42f4e47">https://feedsmonitor.com/article/orca-worktree-isolation-in-practice-file-boundaries-merge-conflicts-1db42f4e47</a></li>
+            <li>國外個人評論（Orca 功能擴張快過審查負荷的質疑，內文全包代價段引用）：HomunMage《Orca ADE: Is Trust Really Infrastructure?》<a href="https://homun.posetmage.com/Blog/2026/12/06/Orca-ADE-Trust-Infrastructure.html">https://homun.posetmage.com/Blog/2026/12/06/Orca-ADE-Trust-Infrastructure.html</a></li>
+          </ol>
+          <p class="small text-muted">事實查證至 2026 年 12 月 26 日，三者都在快速演進，功能與預設可能改變。本文由 AI 協助資料整理與排版，發布前經金霸確認。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="border-top mt-5">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7 text-center">
+          <div class="small text-muted fst-italic">© 2026 金霸觀察</div>
+          <div class="site-footer-note mt-2"><a href="../../">返回首頁</a> · 技術分享</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/site.js"></script>
+</body>
+</html>
